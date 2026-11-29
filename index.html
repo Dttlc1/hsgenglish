@@ -541,7 +541,7 @@
         <button onclick="closeFirebaseModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Hệ thống đã được gắn sẵn đường dẫn dự án Firebase của bạn. Nếu cần đổi sang dự án khác, hãy dán URL vào ô bên dưới:
+        Hệ thống đã được gắn sẵn đường dẫn dự án Firebase khu vực Châu Á của bạn. Nếu cần đổi sang dự án khác, hãy dán URL vào ô bên dưới:
       </p>
       <div>
         <label class="block text-xs font-bold text-slate-300 mb-1">Firebase Database URL:</label>
@@ -584,8 +584,8 @@
   </div>
 
   <script>
-    // ==================== CẤU HÌNH MẶC ĐỊNH FIREBASE CỦA DỰ ÁN ====================
-    const DEFAULT_FIREBASE_URL = 'https://hsgenglish-a2c68-default-rtdb.firebaseio.com';
+    // ==================== CẤU HÌNH MẶC ĐỊNH FIREBASE CỦA DỰ ÁN (SINGAPORE) ====================
+    const DEFAULT_FIREBASE_URL = 'https://hsgenglish-a2c68-default-rtdb.asia-southeast1.firebasedatabase.app';
     const DB_ROOT_PATH = 'obstacle_laocai_2026_v1';
 
     const ROLE_PINS = {
@@ -607,7 +607,7 @@
         rows: [
           { id: 1, question: 'Row 1 (6 letters): A low area between mountains, such as Muong Hoa, famous for ancient carved rocks.', answer: 'VALLEY', keyLetterPos: 2, revealed: false },
           { id: 2, question: 'Row 2 (4 letters): A famous misty highland town in Northwest Vietnam renowned for terraced rice fields.', answer: 'SAPA', keyLetterPos: 1, revealed: false },
-          { id: 3, question: 'Row 3 (7 letters): Colorful hand-woven traditional fabric crafted by H'Mong and Red Dao artisans.', answer: 'BROCADE', keyLetterPos: 2, revealed: false },
+          { id: 3, question: 'Row 3 (7 letters): Colorful hand-woven traditional fabric crafted by H\'Mong and Red Dao artisans.', answer: 'BROCADE', keyLetterPos: 2, revealed: false },
           { id: 4, question: 'Row 4 (7 letters): The shared traditions, arts, customs, and way of life of ethnic communities.', answer: 'CULTURE', keyLetterPos: 0, revealed: false },
           { id: 5, question: 'Row 5 (8 letters): Valuable cultural traditions and natural wonders passed down from past generations.', answer: 'HERITAGE', keyLetterPos: 5, revealed: false },
           { id: 6, question: 'Row 6 (7 letters): A person who travels to explore cultural heritage, arts, and scenic landscapes.', answer: 'TOURIST', keyLetterPos: 4, revealed: false }
@@ -624,9 +624,9 @@
           { id: 1, question: 'Row 1 (5 letters): A very tall natural place on Earth, like Fansipan in Hoang Lien Son range.', answer: 'MOUNT', keyLetterPos: 0, revealed: false },
           { id: 2, question: 'Row 2 (5 letters): A traditional scarf or head covering worn as part of ethnic costumes.', answer: 'SCARF', keyLetterPos: 2, revealed: false },
           { id: 3, question: 'Row 3 (5 letters): A special skill in making things by hand, such as weaving or silver carving.', answer: 'CRAFT', keyLetterPos: 1, revealed: false },
-          { id: 4, question: 'Row 4 (4 letters): A traditional bamboo wind instrument played by H'Mong men during festivals.', answer: 'KHEN', keyLetterPos: 0, revealed: false },
+          { id: 4, question: 'Row 4 (4 letters): A traditional bamboo wind instrument played by H\'Mong men during festivals.', answer: 'KHEN', keyLetterPos: 0, revealed: false },
           { id: 5, question: 'Row 5 (6 letters): A creative drawing or pattern repeated on traditional brocade costumes.', answer: 'DESIGN', keyLetterPos: 1, revealed: false },
-          { id: 6, question: 'Row 6 (5 letters): A large group of people sharing the same culture and traditions, such as H'Mong or Tay.', answer: 'TRIBE', keyLetterPos: 0, revealed: false }
+          { id: 6, question: 'Row 6 (5 letters): A large group of people sharing the same culture and traditions, such as H\'Mong or Tay.', answer: 'TRIBE', keyLetterPos: 0, revealed: false }
         ]
       },
       TH: {
@@ -772,7 +772,6 @@
         fbDb.ref(DB_ROOT_PATH).on('value', (snapshot) => {
           const val = snapshot.val();
           if (val) {
-            // Phát âm thanh khi có đội mới bấm chuông
             const newBuzzTeam = val.buzzer?.activeTeam || null;
             if (newBuzzTeam && newBuzzTeam !== prevBuzzTeam) {
               playBuzzerSound();
@@ -864,7 +863,6 @@
         return;
       }
 
-      // Tìm hàng ngang tiếp theo theo đúng thứ tự 01 -> 06 chưa lật mở
       const nextIdx = matchState.rows.findIndex(r => !r.revealed);
       if (nextIdx === -1) {
         alert('Đã hoàn thành tất cả 06 hàng ngang!');
@@ -924,7 +922,6 @@
         const rowLine = document.createElement('div');
         rowLine.className = 'flex items-center gap-1.5 px-1.5 py-0.5 rounded-xl';
 
-        // Số thứ tự hàng ngang (1 -> 6)
         const numBadge = document.createElement('span');
         numBadge.className = `w-8 h-8 rounded-lg font-black text-xs flex items-center justify-center shrink-0 transition mr-1 ${
           isCurrentSelectedRow
@@ -1002,7 +999,6 @@
 
       renderVerticalCrosswordGrid();
 
-      // Cập nhật nút điều hành MC
       if (currentUserRole === 'ADMIN') {
         const nextIdx = matchState.rows.findIndex(r => !r.revealed);
         const btnNext = document.getElementById('btn-start-next-row');
@@ -1031,7 +1027,6 @@
         if (window.lucide) lucide.createIcons();
       }
 
-      // Cập nhật khung câu hỏi hiện tại
       const activeIdx = matchState.activeRowIndex;
       if (activeIdx >= 0 && matchState.rows[activeIdx]) {
         const curRow = matchState.rows[activeIdx];
@@ -1052,7 +1047,6 @@
         document.getElementById('active-row-status').innerText = 'Chờ Ban Tổ chức mở Hàng ngang số 01...';
       }
 
-      // Cập nhật giao diện đội thi
       if (currentUserRole.startsWith('TEAM_')) {
         const myTeam = matchState.teams[currentUserRole];
         const canAnswer = matchState.rowStatus === 'ANSWERING' && Date.now() < matchState.timerEndAt;
@@ -1063,7 +1057,6 @@
           ? `✓ Đã gửi đáp án của đội bạn: "${myTeam.currentAns}"`
           : '';
 
-        // Quy định QĐ 1226: Chỉ được bấm chuông sau khi đã mở ít nhất 1 hàng ngang
         const buzzerBtn = document.getElementById('btn-keyword-buzzer');
         const noRowOpenedYet = openedCount < 1;
         const buzzerLocked = noRowOpenedYet || kwSolved || myTeam.kwLocked || Boolean(matchState.buzzer && matchState.buzzer.activeTeam);
@@ -1080,7 +1073,6 @@
         }
       }
 
-      // Banner thông báo đội bấm chuông từ khóa
       const buzzBanner = document.getElementById('buzzer-alert-banner');
       if (matchState.buzzer && matchState.buzzer.activeTeam) {
         const bTeamId = matchState.buzzer.activeTeam;
@@ -1095,7 +1087,6 @@
         buzzBanner.classList.add('hidden');
       }
 
-      // Danh sách đáp án 10 đội cho MC / Giám khảo
       if (currentUserRole === 'ADMIN' || currentUserRole === 'JUDGE') {
         const ansList = document.getElementById('admin-answers-list');
         ansList.innerHTML = '';
@@ -1110,7 +1101,6 @@
         });
       }
 
-      // Bảng xếp hạng 10 đội
       const sbList = document.getElementById('scoreboard-list');
       sbList.innerHTML = '';
       const sortedTeams = Object.entries(matchState.teams).sort((a, b) => b[1].score - a[1].score);
