@@ -186,8 +186,9 @@
         </div>
 
         <!-- Âm thanh bật/tắt -->
-        <button onclick="toggleSound()" id="btn-sound-toggle" title="Bật/Tắt âm thanh hiệu ứng" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-400 transition">
+        <button onclick="toggleSound()" id="btn-sound-toggle" title="Bật/Tắt nhạc đếm giây & âm thanh hiệu ứng" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-400 text-xs font-bold flex items-center gap-1.5 transition">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span class="hidden md:inline" id="sound-status-text">Nhạc: Bật</span>
         </button>
 
         <!-- Vai trò hiện tại -->
@@ -459,7 +460,7 @@
             </div>
             <div class="flex items-center gap-2 bg-slate-950 px-4 py-2 rounded-xl border border-slate-700 shadow-inner">
               <i data-lucide="timer" class="w-5 h-5 text-amber-400"></i>
-              <span id="countdown-display" class="mono text-2xl font-black text-amber-400">00</span>
+              <span id="countdown-display" class="mono text-3xl font-black text-amber-400">00</span>
               <span class="text-xs text-slate-400">sec</span>
             </div>
           </div>
@@ -678,17 +679,39 @@
     let uiTimerLoop = null;
     let soundEnabled = true;
     let prevBuzzTeam = null;
+    let serverTimeOffset = 0;
+    let lastTickSec = -1;
+    let audioCtx = null;
 
-    // ==================== ÂM THANH GAMESHOW (WEB AUDIO API) ====================
-    function playTone(freq, type = 'sine', duration = 0.25, delay = 0) {
+    function getServerNow() {
+      return Date.now() + serverTimeOffset;
+    }
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // Mở khóa âm thanh ngay khi người dùng nhấp chuột bất kỳ trên trang (đảm bảo màn LED phát được tiếng)
+    document.addEventListener('click', () => { getAudioCtx(); });
+
+    // ==================== ÂM THANH GAMESHOW & NHẠC ĐẾM NGƯỢC HỒI HỘP ====================
+    function playTone(freq, type = 'sine', duration = 0.25, delay = 0, vol = 0.22) {
       if (!soundEnabled) return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = getAudioCtx();
+        if (!ctx) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -697,24 +720,49 @@
       } catch (e) {}
     }
 
+    // Nhịp nhạc chạy giây kịch tính: nhịp đều ở những giây đầu, dồn dập & cao dần ở 5 giây cuối
+    function playCountdownTick(sec) {
+      if (!soundEnabled) return;
+      if (sec > 5) {
+        // Nhịp nền trầm ấm kết hợp tiếng tích tắc gameshow
+        playTone(130.81, 'triangle', 0.16, 0, 0.16); // Bass C3
+        playTone(523.25, 'sine', 0.08, 0, 0.11);     // Tick C5
+      } else if (sec >= 1) {
+        // 5 giây cuối: Nhịp đôi gấp gáp (0.0s và 0.25s) + tăng cao độ dồn dập tạo sự hồi hộp
+        const pitchBoost = (6 - sec) * 50;
+        playTone(146.83 + pitchBoost * 0.4, 'sawtooth', 0.18, 0, 0.20);
+        playTone(659.25 + pitchBoost, 'triangle', 0.12, 0, 0.24);
+        playTone(880 + pitchBoost, 'sine', 0.10, 0.25, 0.18); // Nhịp phụ nửa giây
+      }
+    }
+
+    function playTimeUpSound() {
+      playTone(220, 'sawtooth', 0.45, 0, 0.26);
+      playTone(164.81, 'sawtooth', 0.65, 0.15, 0.26);
+    }
+
     function playBuzzerSound() {
-      playTone(523.25, 'triangle', 0.18, 0);
-      playTone(659.25, 'triangle', 0.18, 0.12);
-      playTone(783.99, 'triangle', 0.35, 0.24);
+      playTone(523.25, 'triangle', 0.18, 0, 0.28);
+      playTone(659.25, 'triangle', 0.18, 0.12, 0.28);
+      playTone(783.99, 'triangle', 0.35, 0.24, 0.30);
     }
 
     function playRevealSound() {
-      playTone(440, 'sine', 0.15, 0);
-      playTone(554.37, 'sine', 0.15, 0.1);
-      playTone(659.25, 'sine', 0.3, 0.2);
+      playTone(440, 'sine', 0.15, 0, 0.24);
+      playTone(554.37, 'sine', 0.15, 0.1, 0.24);
+      playTone(659.25, 'sine', 0.3, 0.2, 0.26);
     }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
       const btn = document.getElementById('btn-sound-toggle');
       btn.innerHTML = soundEnabled
-        ? '<i data-lucide="volume-2" class="w-4 h-4"></i>'
-        : '<i data-lucide="volume-x" class="w-4 h-4 text-slate-500"></i>';
+        ? '<i data-lucide="volume-2" class="w-4 h-4"></i><span class="hidden md:inline" id="sound-status-text">Nhạc: Bật</span>'
+        : '<i data-lucide="volume-x" class="w-4 h-4 text-slate-500"></i><span class="hidden md:inline text-slate-500" id="sound-status-text">Nhạc: Tắt</span>';
+      if (soundEnabled) {
+        getAudioCtx();
+        playTone(659.25, 'sine', 0.12, 0, 0.18);
+      }
       if (window.lucide) lucide.createIcons();
     }
 
@@ -758,6 +806,11 @@
         }
         fbDb = firebase.database();
 
+        // Đồng bộ độ lệch thời gian chuẩn xác giữa máy MC, Màn hình LED và 10 Đội thi
+        fbDb.ref('.info/serverTimeOffset').on('value', (snap) => {
+          serverTimeOffset = snap.val() || 0;
+        });
+
         // Kiểm tra kết nối thực tế tới Firebase
         fbDb.ref('.info/connected').on('value', (snap) => {
           if (snap.val() === true) {
@@ -800,10 +853,12 @@
     }
 
     function quickDemoLogin(role) {
+      getAudioCtx();
       enterArenaAs(role);
     }
 
     function handleLogin() {
+      getAudioCtx();
       const role = document.getElementById('login-role-select').value;
       const pin = document.getElementById('login-password-input').value.trim();
       if (pin !== ROLE_PINS[role]) {
@@ -846,6 +901,7 @@
       document.getElementById('secret-answer-box').classList.toggle('hidden', role !== 'ADMIN' && role !== 'JUDGE');
 
       renderAllUI();
+      updateCountdownUI();
     }
 
     function logout() {
@@ -882,7 +938,9 @@
       const durationSec = nextState.level === 'TH' ? 30 : 20;
       nextState.activeRowIndex = rowIdx;
       nextState.rowStatus = 'ANSWERING';
-      nextState.timerEndAt = Date.now() + durationSec * 1000;
+      nextState.timerDurationSec = durationSec;
+      nextState.timerEndAt = getServerNow() + durationSec * 1000;
+      lastTickSec = -1;
 
       Object.keys(nextState.teams).forEach(k => {
         nextState.teams[k].currentAns = '';
@@ -998,6 +1056,7 @@
       document.getElementById('secret-kw-display').innerText = kwClean;
 
       renderVerticalCrosswordGrid();
+      updateCountdownUI();
 
       if (currentUserRole === 'ADMIN') {
         const nextIdx = matchState.rows.findIndex(r => !r.revealed);
@@ -1049,7 +1108,7 @@
 
       if (currentUserRole.startsWith('TEAM_')) {
         const myTeam = matchState.teams[currentUserRole];
-        const canAnswer = matchState.rowStatus === 'ANSWERING' && Date.now() < matchState.timerEndAt;
+        const canAnswer = matchState.rowStatus === 'ANSWERING' && getServerNow() < Number(matchState.timerEndAt);
         document.getElementById('team-answer-input').disabled = !canAnswer;
         document.getElementById('btn-submit-row-answer').disabled = !canAnswer;
 
@@ -1125,47 +1184,73 @@
       });
     }
 
-    function startClientClockLoop() {
-      clearInterval(uiTimerLoop);
-      uiTimerLoop = setInterval(() => {
-        if (!currentUserRole) return;
-        const cdEl = document.getElementById('countdown-display');
-        if (matchState.rowStatus === 'ANSWERING' && matchState.timerEndAt > 0) {
-          const remainMs = matchState.timerEndAt - Date.now();
-          if (remainMs <= 0) {
-            cdEl.innerText = '00';
-            if (currentUserRole === 'ADMIN') {
-              const nextState = JSON.parse(JSON.stringify(matchState));
-              nextState.rowStatus = 'LOCKED';
-              pushStateUpdate(nextState);
-            } else {
-              const inp = document.getElementById('team-answer-input');
-              const btn = document.getElementById('btn-submit-row-answer');
-              if (inp) inp.disabled = true;
-              if (btn) btn.disabled = true;
-            }
-          } else {
-            const sec = Math.ceil(remainMs / 1000);
-            cdEl.innerText = String(sec).padStart(2, '0');
-            if (sec <= 5) {
-              cdEl.classList.add('text-rose-500');
-              cdEl.classList.remove('text-amber-400');
-            } else {
-              cdEl.classList.add('text-amber-400');
-              cdEl.classList.remove('text-rose-500');
+    function updateCountdownUI() {
+      const cdEl = document.getElementById('countdown-display');
+      if (!cdEl) return;
+
+      if (matchState.rowStatus === 'ANSWERING' && Number(matchState.timerEndAt) > 0) {
+        const remainMs = Number(matchState.timerEndAt) - getServerNow();
+        if (remainMs <= 0) {
+          cdEl.innerText = '00';
+          cdEl.classList.remove('animate-pulse', 'text-rose-500');
+          cdEl.classList.add('text-amber-400');
+
+          if (lastTickSec !== 0) {
+            lastTickSec = 0;
+            if (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN') {
+              playTimeUpSound();
             }
           }
+
+          if (currentUserRole === 'ADMIN') {
+            const nextState = JSON.parse(JSON.stringify(matchState));
+            nextState.rowStatus = 'LOCKED';
+            pushStateUpdate(nextState);
+          } else {
+            const inp = document.getElementById('team-answer-input');
+            const btn = document.getElementById('btn-submit-row-answer');
+            if (inp) inp.disabled = true;
+            if (btn) btn.disabled = true;
+          }
         } else {
-          cdEl.innerText = '00';
-          cdEl.classList.add('text-amber-400');
-          cdEl.classList.remove('text-rose-500');
+          const sec = Math.ceil(remainMs / 1000);
+          cdEl.innerText = String(sec).padStart(2, '0');
+
+          // Phát nhạc chạy giây kịch tính mỗi khi nhảy sang giây mới (ưu tiên phát trên Màn hình LED & máy MC)
+          if (sec !== lastTickSec) {
+            lastTickSec = sec;
+            if (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN') {
+              playCountdownTick(sec);
+            }
+          }
+
+          if (sec <= 5) {
+            cdEl.classList.add('text-rose-500', 'animate-pulse');
+            cdEl.classList.remove('text-amber-400');
+          } else {
+            cdEl.classList.add('text-amber-400');
+            cdEl.classList.remove('text-rose-500', 'animate-pulse');
+          }
         }
-      }, 200);
+      } else {
+        lastTickSec = -1;
+        cdEl.innerText = '00';
+        cdEl.classList.add('text-amber-400');
+        cdEl.classList.remove('text-rose-500', 'animate-pulse');
+      }
+    }
+
+    function startClientClockLoop() {
+      if (uiTimerLoop) clearInterval(uiTimerLoop);
+      uiTimerLoop = setInterval(() => {
+        if (!currentUserRole) return;
+        updateCountdownUI();
+      }, 100);
     }
 
     function submitTeamRowAnswer() {
       if (!currentUserRole || !currentUserRole.startsWith('TEAM_')) return;
-      if (matchState.rowStatus !== 'ANSWERING' || Date.now() > matchState.timerEndAt) {
+      if (matchState.rowStatus !== 'ANSWERING' || getServerNow() > Number(matchState.timerEndAt)) {
         alert('Đã hết thời gian trả lời hàng ngang này!');
         return;
       }
@@ -1173,10 +1258,10 @@
       if (!clean) return;
 
       if (fbDb) {
-        fbDb.ref(`${DB_ROOT_PATH}/teams/${currentUserRole}`).update({ currentAns: clean, ansTime: Date.now() });
+        fbDb.ref(`${DB_ROOT_PATH}/teams/${currentUserRole}`).update({ currentAns: clean, ansTime: getServerNow() });
       } else {
         matchState.teams[currentUserRole].currentAns = clean;
-        matchState.teams[currentUserRole].ansTime = Date.now();
+        matchState.teams[currentUserRole].ansTime = getServerNow();
         pushStateUpdate(matchState);
       }
     }
@@ -1195,11 +1280,11 @@
       if (fbDb) {
         fbDb.ref(`${DB_ROOT_PATH}/buzzer`).transaction((cur) => {
           if (cur && cur.activeTeam) return;
-          return { activeTeam: currentUserRole, timestamp: Date.now(), openedCountAtBuzz: openedCount };
+          return { activeTeam: currentUserRole, timestamp: getServerNow(), openedCountAtBuzz: openedCount };
         });
       } else {
         if (matchState.buzzer && matchState.buzzer.activeTeam) return;
-        matchState.buzzer = { activeTeam: currentUserRole, timestamp: Date.now(), openedCountAtBuzz: openedCount };
+        matchState.buzzer = { activeTeam: currentUserRole, timestamp: getServerNow(), openedCountAtBuzz: openedCount };
         playBuzzerSound();
         pushStateUpdate(matchState);
       }
@@ -1239,7 +1324,7 @@
 
       ['TEAM_2','TEAM_3','TEAM_4','TEAM_5','TEAM_6','TEAM_7','TEAM_8','TEAM_9','TEAM_10'].forEach((tKey, i) => {
         nextState.teams[tKey].currentAns = (i % 3 === 0) ? wrongSamples[i % wrongSamples.length] : correctAns;
-        nextState.teams[tKey].ansTime = Date.now();
+        nextState.teams[tKey].ansTime = getServerNow();
       });
       pushStateUpdate(nextState);
     }
