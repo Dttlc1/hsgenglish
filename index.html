@@ -185,6 +185,70 @@
     #arena-screen .text-emerald-400 {
       color: var(--led-text-accent) !important;
     }
+
+    /* ==================== CHẾ ĐỘ SÂN KHẤU CHUẨN 16:9 (BROADCAST FULL-SCREEN) ==================== */
+    body.stage-16x9 {
+      overflow-x: hidden;
+    }
+    body.stage-16x9 header {
+      padding-top: 0.45rem !important;
+      padding-bottom: 0.45rem !important;
+    }
+    body.stage-16x9 #sync-badge,
+    body.stage-16x9 #btn-db-config,
+    body.stage-16x9 #led-quick-layout-bar,
+    body.stage-16x9 #leaderboard-rules-box,
+    body.stage-16x9 #grid-color-legend {
+      display: none !important;
+    }
+    body.stage-16x9 #arena-screen {
+      max-width: 1880px !important;
+      width: 100% !important;
+      padding: 0.75rem 1.5rem !important;
+      gap: 0.75rem !important;
+    }
+    body.stage-16x9 #arena-main-grid {
+      gap: 1.25rem !important;
+    }
+    body.stage-16x9 #led-left-column {
+      gap: 0.75rem !important;
+    }
+    body.stage-16x9 #led-block-question {
+      padding: 0.85rem 1.25rem !important;
+      gap: 0.65rem !important;
+    }
+    body.stage-16x9 #led-question-inner-box {
+      min-height: 60px !important;
+      padding: 0.75rem 1rem !important;
+    }
+    body.stage-16x9 #led-block-grid {
+      padding: 0.9rem 1.25rem !important;
+      gap: 0.65rem !important;
+    }
+    body.stage-16x9 #led-subblock-kw-clue {
+      padding: 0.65rem 1rem !important;
+    }
+    body.stage-16x9 #led-grid-scroll-wrap {
+      padding-top: 0.75rem !important;
+      padding-bottom: 0.75rem !important;
+      overflow-x: visible !important;
+    }
+    body.stage-16x9 .cw-cell {
+      width: 50px !important;
+      height: 52px !important;
+      font-size: 1.45rem !important;
+    }
+    body.stage-16x9 #leaderboard-card {
+      padding: 0.9rem 1rem !important;
+      gap: 0.55rem !important;
+      position: static !important;
+    }
+    body.stage-16x9 #scoreboard-list {
+      gap: 0.35rem !important;
+    }
+    body.stage-16x9 #scoreboard-list > div {
+      padding: 0.42rem 0.75rem !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col fansipan-backdrop">
@@ -244,7 +308,7 @@
           <button onclick="logout()" class="ml-1 text-rose-400 hover:text-rose-300 underline text-[11px]">Thoát</button>
         </div>
 
-        <button onclick="openFirebaseModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition">
+        <button id="btn-db-config" onclick="openFirebaseModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition">
           <i data-lucide="database" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Cấu hình DB</span>
         </button>
       </div>
@@ -371,6 +435,9 @@
         <button onclick="quickSetLedPositions('BOTTOM', 'ABOVE_GRID')" id="btn-layout-classic" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">
           ⬇️ Câu hỏi ngang dưới lưới
         </button>
+        <button onclick="toggleStage16x9Mode()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black transition">
+          🖥️ Xem thử Sân Khấu 16:9
+        </button>
         <button onclick="openLedThemeModal()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
           ⚙️ Tùy chỉnh màu & cỡ chữ
         </button>
@@ -463,7 +530,7 @@
     </div>
 
     <!-- KHU VỰC HIỂN THỊ CHÍNH (LƯỚI Ô CHỮ + BẢNG ĐIỂM) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div id="arena-main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
       <!-- CỘT TRÁI (8 CỘT): LƯỚI Ô CHỮ HÀNG DỌC + CÂU HỎI (HỖ TRỢ ĐỔI VỊ TRÍ LINH HOẠT) -->
       <div id="led-left-column" class="lg:col-span-8 flex flex-col gap-5">
@@ -498,7 +565,7 @@
           <!-- Khu vực thân lưới ô chữ -->
           <div id="led-subblock-grid-body" class="space-y-4 order-3">
             <!-- Chú thích màu sắc trực quan -->
-            <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] led-surface-box py-2 px-3 rounded-xl border">
+            <div id="grid-color-legend" class="flex flex-wrap items-center justify-center gap-4 text-[11px] led-surface-box py-2 px-3 rounded-xl border">
               <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-rose-600 border border-rose-300 inline-block"></i> Cột dọc Từ khóa</span>
               <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-amber-500 border border-yellow-200 inline-block"></i> Hàng đang thi</span>
               <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-slate-800 border border-slate-600 inline-block"></i> Hàng chưa mở</span>
@@ -506,7 +573,7 @@
             </div>
 
             <!-- LƯỚI Ô CHỮ CĂN THẲNG CỘT TỪ KHÓA HÀNG DỌC -->
-            <div class="overflow-x-auto py-4 px-2 led-surface-box rounded-2xl border flex justify-center shadow-inner">
+            <div id="led-grid-scroll-wrap" class="overflow-x-auto py-4 px-2 led-surface-box rounded-2xl border flex justify-center shadow-inner">
               <div id="vertical-crossword-grid" class="inline-flex flex-col gap-2"></div>
             </div>
 
@@ -536,7 +603,7 @@
             </div>
           </div>
 
-          <div class="p-4 rounded-xl led-surface-box border min-h-[82px] flex items-center">
+          <div id="led-question-inner-box" class="p-4 rounded-xl led-surface-box border min-h-[82px] flex items-center">
             <p id="active-question-text" class="text-base md:text-lg font-bold text-white led-main-text leading-relaxed">
               Welcome to the Obstacle Course! Please wait for the MC to open Row 01...
             </p>
@@ -580,7 +647,7 @@
       </div>
 
       <!-- CỘT PHẢI (4 CỘT): BẢNG XẾP HẠNG ĐIỂM SỐ 10 ĐỘI THI -->
-      <div class="lg:col-span-4 glass-card rounded-2xl p-5 shadow-xl space-y-4 sticky top-20">
+      <div id="leaderboard-card" class="lg:col-span-4 glass-card rounded-2xl p-5 shadow-xl space-y-4 sticky top-20">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <h3 class="heading-font font-extrabold text-sm text-white flex items-center gap-2">
             <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> LEADERBOARD • 10 ĐỘI THI
@@ -590,7 +657,7 @@
 
         <div id="scoreboard-list" class="space-y-2"></div>
 
-        <div class="p-3.5 rounded-xl led-surface-box border text-[11px] space-y-1.5">
+        <div id="leaderboard-rules-box" class="p-3.5 rounded-xl led-surface-box border text-[11px] space-y-1.5">
           <p class="font-bold text-slate-200 flex items-center gap-1.5">
             <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-400"></i> Thang điểm chuẩn QĐ 1226:
           </p>
@@ -831,6 +898,16 @@
       <!-- 4. Bố Cục Vị Trí Xuất Hiện Câu Hỏi & Cỡ Chữ Hội Trường -->
       <div class="space-y-2.5">
         <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider">4. Chọn Vị Trí Xuất Hiện Câu Hỏi & Cỡ Chữ Màn LED:</label>
+        <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-xs font-bold text-amber-300">Chế độ Khung Hình Sân Khấu 16:9 (Widescreen 100vh):</span>
+            <span class="text-[11px] text-slate-400">Trải rộng toàn màn hình LED, tự động ẩn thanh công cụ & chú thích thừa để hiển thị trọn vẹn trong 1 khung hình không cần cuộn.</span>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer shrink-0">
+            <input type="checkbox" id="led-toggle-16x9" onchange="previewLedCustomColors()" class="w-4 h-4 accent-amber-400 rounded">
+            <span class="text-xs font-black text-white">Bật 16:9</span>
+          </label>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-950/90 p-3.5 rounded-xl border border-slate-800">
           <div>
             <span class="block text-[11px] font-bold text-sky-300 mb-1.5">Vị trí Câu hỏi Hàng ngang:</span>
@@ -1169,6 +1246,10 @@
       const arena = document.getElementById('arena-screen');
       arena.classList.remove('hidden');
       arena.classList.toggle('projector-mode', role === 'PROJECTOR');
+      if (role === 'PROJECTOR' && currentLedTheme.stage16x9 === undefined) {
+        currentLedTheme.stage16x9 = true;
+      }
+      applyLedLayoutPositions(currentLedTheme);
 
       document.getElementById('user-role-badge').classList.remove('hidden');
       document.getElementById('user-role-badge').classList.add('flex');
@@ -1202,6 +1283,7 @@
 
     function logout() {
       currentUserRole = null;
+      document.body.classList.remove('stage-16x9');
       document.getElementById('arena-screen').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
       document.getElementById('user-role-badge').classList.add('hidden');
@@ -1970,6 +2052,8 @@
       const rowQPos = theme.rowQPos || 'TOP';
       const kwQPos = theme.kwQPos || 'TOP_WITH_ROW_Q';
       const qFontSize = theme.qFontSize || 'LARGE';
+      const is16x9 = Boolean(theme.stage16x9) && Boolean(currentUserRole);
+      document.body.classList.toggle('stage-16x9', is16x9);
 
       const blockQ = document.getElementById('led-block-question');
       const blockGrid = document.getElementById('led-block-grid');
@@ -2042,6 +2126,14 @@
       }
     }
 
+    function toggleStage16x9Mode() {
+      currentLedTheme.stage16x9 = !Boolean(currentLedTheme.stage16x9);
+      applyLedLayoutPositions(currentLedTheme);
+      try {
+        localStorage.setItem('lc_led_theme_v1', JSON.stringify(currentLedTheme));
+      } catch (e) {}
+    }
+
     function quickSetLedPositions(rowQPos, kwQPos) {
       currentLedTheme.rowQPos = rowQPos;
       currentLedTheme.kwQPos = kwQPos;
@@ -2070,6 +2162,8 @@
       document.getElementById('led-pos-row-q').value = theme.rowQPos || 'TOP';
       document.getElementById('led-pos-kw-q').value = theme.kwQPos || 'TOP_WITH_ROW_Q';
       document.getElementById('led-font-size-q').value = theme.qFontSize || 'LARGE';
+      const chk16 = document.getElementById('led-toggle-16x9');
+      if (chk16) chk16.checked = theme.stage16x9 !== undefined ? Boolean(theme.stage16x9) : (currentUserRole === 'PROJECTOR');
       if (theme.bgImage && theme.bgImage.startsWith('http')) {
         document.getElementById('led-bg-url-input').value = theme.bgImage;
       }
@@ -2112,6 +2206,8 @@
       currentLedTheme.rowQPos = document.getElementById('led-pos-row-q').value;
       currentLedTheme.kwQPos = document.getElementById('led-pos-kw-q').value;
       currentLedTheme.qFontSize = document.getElementById('led-font-size-q').value;
+      const chk16 = document.getElementById('led-toggle-16x9');
+      if (chk16) currentLedTheme.stage16x9 = chk16.checked;
 
       document.getElementById('led-val-bg').innerText = currentLedTheme.bgColor;
       document.getElementById('led-val-card').innerText = currentLedTheme.cardColor;
