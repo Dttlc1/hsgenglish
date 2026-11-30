@@ -355,6 +355,28 @@
   <!-- ==================== KHU VỰC THI CHÍNH ==================== -->
   <main id="arena-screen" class="hidden max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
 
+    <!-- THANH CHỌN NHANH VỊ TRÍ CÂU HỎI CHO MÀN CHIẾU LED & MC -->
+    <div id="led-quick-layout-bar" class="hidden glass-card rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 font-bold text-amber-300">
+        <i data-lucide="layout" class="w-4 h-4"></i>
+        <span>Bố cục hiển thị câu hỏi LED:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="quickSetLedPositions('TOP', 'TOP_WITH_ROW_Q')" id="btn-layout-all-top" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black transition">
+          ⬆️ Đưa cả 2 câu hỏi lên trên cùng
+        </button>
+        <button onclick="quickSetLedPositions('TOP', 'ABOVE_GRID')" id="btn-layout-split-top" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">
+          Câu hỏi ngang trên • Từ khóa trên lưới
+        </button>
+        <button onclick="quickSetLedPositions('BOTTOM', 'ABOVE_GRID')" id="btn-layout-classic" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">
+          ⬇️ Câu hỏi ngang dưới lưới
+        </button>
+        <button onclick="openLedThemeModal()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
+          ⚙️ Tùy chỉnh màu & cỡ chữ
+        </button>
+      </div>
+    </div>
+
     <!-- BẢNG ĐIỀU KHIỂN DÀNH RIÊNG CHO ADMIN / MC -->
     <div id="admin-control-panel" class="hidden glass-card border-2 border-amber-500/50 rounded-2xl p-4 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
@@ -443,12 +465,12 @@
     <!-- KHU VỰC HIỂN THỊ CHÍNH (LƯỚI Ô CHỮ + BẢNG ĐIỂM) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- CỘT TRÁI (8 CỘT): LƯỚI Ô CHỮ HÀNG DỌC + CÂU HỎI -->
-      <div class="lg:col-span-8 space-y-5">
+      <!-- CỘT TRÁI (8 CỘT): LƯỚI Ô CHỮ HÀNG DỌC + CÂU HỎI (HỖ TRỢ ĐỔI VỊ TRÍ LINH HOẠT) -->
+      <div id="led-left-column" class="lg:col-span-8 flex flex-col gap-5">
 
         <!-- KHUNG LƯỚI Ô CHỮ GAMESHOW -->
-        <div class="glass-card rounded-2xl p-5 shadow-xl space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div id="led-block-grid" class="glass-card rounded-2xl p-5 shadow-xl flex flex-col gap-4 order-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 order-1">
             <div class="flex items-center gap-2">
               <span class="px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300 font-extrabold text-xs uppercase tracking-wide">
                 VERTICAL KEYWORD • TỪ KHÓA (<span id="keyword-length-badge">6</span> LETTERS)
@@ -464,37 +486,40 @@
             </div>
           </div>
 
-          <!-- Gợi ý từ khóa bằng tiếng Anh -->
-          <div class="text-sm led-surface-box border rounded-xl p-3.5 flex items-start gap-2.5">
+          <!-- Gợi ý / Câu hỏi từ khóa hàng dọc bằng tiếng Anh -->
+          <div id="led-subblock-kw-clue" class="text-sm led-surface-box border rounded-xl p-3.5 flex items-start gap-2.5 order-2">
             <i data-lucide="compass" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
             <div>
-              <strong class="text-amber-300 uppercase text-xs tracking-wider block mb-0.5">Keyword Clue (Gợi ý Từ khóa Hàng dọc):</strong>
-              <span id="keyword-hint-text" class="font-medium led-main-text leading-relaxed">...</span>
+              <strong class="text-amber-300 uppercase text-xs tracking-wider block mb-0.5">Vertical Keyword Question / Clue (Câu Hỏi Từ Khóa Hàng Dọc):</strong>
+              <span id="keyword-hint-text" class="font-semibold led-main-text leading-relaxed">...</span>
             </div>
           </div>
 
-          <!-- Chú thích màu sắc trực quan -->
-          <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] led-surface-box py-2 px-3 rounded-xl border">
-            <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-rose-600 border border-rose-300 inline-block"></i> Cột dọc Từ khóa</span>
-            <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-amber-500 border border-yellow-200 inline-block"></i> Hàng đang thi</span>
-            <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-slate-800 border border-slate-600 inline-block"></i> Hàng chưa mở</span>
-            <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-400 inline-block"></i> Chữ cái đã lật</span>
-          </div>
+          <!-- Khu vực thân lưới ô chữ -->
+          <div id="led-subblock-grid-body" class="space-y-4 order-3">
+            <!-- Chú thích màu sắc trực quan -->
+            <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] led-surface-box py-2 px-3 rounded-xl border">
+              <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-rose-600 border border-rose-300 inline-block"></i> Cột dọc Từ khóa</span>
+              <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-amber-500 border border-yellow-200 inline-block"></i> Hàng đang thi</span>
+              <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-slate-800 border border-slate-600 inline-block"></i> Hàng chưa mở</span>
+              <span class="flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-400 inline-block"></i> Chữ cái đã lật</span>
+            </div>
 
-          <!-- LƯỚI Ô CHỮ CĂN THẲNG CỘT TỪ KHÓA HÀNG DỌC -->
-          <div class="overflow-x-auto py-4 px-2 led-surface-box rounded-2xl border flex justify-center shadow-inner">
-            <div id="vertical-crossword-grid" class="inline-flex flex-col gap-2"></div>
-          </div>
+            <!-- LƯỚI Ô CHỮ CĂN THẲNG CỘT TỪ KHÓA HÀNG DỌC -->
+            <div class="overflow-x-auto py-4 px-2 led-surface-box rounded-2xl border flex justify-center shadow-inner">
+              <div id="vertical-crossword-grid" class="inline-flex flex-col gap-2"></div>
+            </div>
 
-          <!-- Đáp án bí mật chỉ hiện cho MC và Ban Giám Khảo -->
-          <div id="secret-answer-box" class="hidden p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
-            <span>🔐 <strong>Đáp án bảo mật (Chỉ MC & BGK thấy):</strong> Từ khóa = <code id="secret-kw-display" class="font-black text-rose-400 text-sm">LAOCAI</code></span>
-            <span id="secret-row-ans-display" class="text-amber-300 font-bold"></span>
+            <!-- Đáp án bí mật chỉ hiện cho MC và Ban Giám Khảo -->
+            <div id="secret-answer-box" class="hidden p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <span>🔐 <strong>Đáp án bảo mật (Chỉ MC & BGK thấy):</strong> Từ khóa = <code id="secret-kw-display" class="font-black text-rose-400 text-sm">LAOCAI</code></span>
+              <span id="secret-row-ans-display" class="text-amber-300 font-bold"></span>
+            </div>
           </div>
         </div>
 
-        <!-- KHUNG CÂU HỎI ĐANG MỞ & ĐỒNG HỒ ĐẾM NGƯỢC -->
-        <div class="glass-card border-2 rounded-2xl p-5 shadow-xl space-y-4">
+        <!-- KHUNG CÂU HỎI HÀNG NGANG ĐANG MỞ & ĐỒNG HỒ ĐẾM NGƯỢC -->
+        <div id="led-block-question" class="glass-card border-2 rounded-2xl p-5 shadow-xl space-y-4 order-1">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
               <span id="active-row-label" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wide">
@@ -799,6 +824,38 @@
             <span class="text-[11px] text-slate-300 shrink-0">Độ phủ tối làm nổi chữ trên ảnh nền:</span>
             <input type="range" id="led-bg-overlay-range" min="0" max="85" value="35" oninput="previewLedCustomColors()" class="flex-1 accent-amber-400">
             <span id="led-bg-overlay-val" class="mono text-xs text-amber-300 w-10">35%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Bố Cục Vị Trí Xuất Hiện Câu Hỏi & Cỡ Chữ Hội Trường -->
+      <div class="space-y-2.5">
+        <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider">4. Chọn Vị Trí Xuất Hiện Câu Hỏi & Cỡ Chữ Màn LED:</label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-950/90 p-3.5 rounded-xl border border-slate-800">
+          <div>
+            <span class="block text-[11px] font-bold text-sky-300 mb-1.5">Vị trí Câu hỏi Hàng ngang:</span>
+            <select id="led-pos-row-q" onchange="previewLedCustomColors()" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
+              <option value="TOP">⬆️ Trên cùng (Trên lưới ô chữ)</option>
+              <option value="BOTTOM">⬇️ Bên dưới lưới ô chữ</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-bold text-rose-300 mb-1.5">Vị trí Câu hỏi Từ khóa Hàng dọc:</span>
+            <select id="led-pos-kw-q" onchange="previewLedCustomColors()" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
+              <option value="TOP_WITH_ROW_Q">🔝 Trên cùng (Chung cụm trên cao)</option>
+              <option value="ABOVE_GRID">⬆️ Ngay phía trên lưới ô chữ</option>
+              <option value="BELOW_GRID">⬇️ Phía dưới lưới ô chữ</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-bold text-emerald-300 mb-1.5">Cỡ chữ Câu hỏi trên LED:</span>
+            <select id="led-font-size-q" onchange="previewLedCustomColors()" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
+              <option value="NORMAL">Tiêu chuẩn (Vừa)</option>
+              <option value="LARGE">Lớn (Hội trường rõ nét)</option>
+              <option value="XLARGE">Cực đại (Sân khấu lớn)</option>
+            </select>
           </div>
         </div>
       </div>
@@ -1126,10 +1183,14 @@
 
       document.getElementById('admin-control-panel').classList.toggle('hidden', role !== 'ADMIN');
       const ledBtn = document.getElementById('btn-led-theme');
+      const quickLayoutBar = document.getElementById('led-quick-layout-bar');
+      const showLedBtn = (role === 'PROJECTOR' || role === 'ADMIN');
       if (ledBtn) {
-        const showLedBtn = (role === 'PROJECTOR' || role === 'ADMIN');
         ledBtn.classList.toggle('hidden', !showLedBtn);
         ledBtn.classList.toggle('flex', showLedBtn);
+      }
+      if (quickLayoutBar) {
+        quickLayoutBar.classList.toggle('hidden', !showLedBtn);
       }
       document.getElementById('team-interaction-box').classList.toggle('hidden', !role.startsWith('TEAM_'));
       document.getElementById('admin-answers-inspector').classList.toggle('hidden', role !== 'ADMIN' && role !== 'JUDGE');
@@ -1798,7 +1859,10 @@
         cellColor: '#1e293b',
         keyColor: '#e11d48',
         bgImage: '',
-        overlayAlpha: 45
+        overlayAlpha: 45,
+        rowQPos: 'TOP',
+        kwQPos: 'TOP_WITH_ROW_Q',
+        qFontSize: 'LARGE'
       },
       ROYAL_BLUE: {
         bgColor: '#0b2545',
@@ -1809,7 +1873,10 @@
         cellColor: '#1d4ed8',
         keyColor: '#e11d48',
         bgImage: '',
-        overlayAlpha: 25
+        overlayAlpha: 25,
+        rowQPos: 'TOP',
+        kwQPos: 'TOP_WITH_ROW_Q',
+        qFontSize: 'LARGE'
       },
       LAOCAI_FESTIVAL: {
         bgColor: '#450a0a',
@@ -1820,7 +1887,10 @@
         cellColor: '#b45309',
         keyColor: '#be123c',
         bgImage: '',
-        overlayAlpha: 30
+        overlayAlpha: 30,
+        rowQPos: 'TOP',
+        kwQPos: 'TOP_WITH_ROW_Q',
+        qFontSize: 'LARGE'
       },
       DAYLIGHT_LIGHT: {
         bgColor: '#dbeafe',
@@ -1831,7 +1901,10 @@
         cellColor: '#2563eb',
         keyColor: '#e11d48',
         bgImage: '',
-        overlayAlpha: 0
+        overlayAlpha: 0,
+        rowQPos: 'TOP',
+        kwQPos: 'TOP_WITH_ROW_Q',
+        qFontSize: 'LARGE'
       },
       EMERALD_FANSIPAN: {
         bgColor: '#064e3b',
@@ -1842,7 +1915,10 @@
         cellColor: '#047857',
         keyColor: '#e11d48',
         bgImage: '',
-        overlayAlpha: 25
+        overlayAlpha: 25,
+        rowQPos: 'TOP',
+        kwQPos: 'TOP_WITH_ROW_Q',
+        qFontSize: 'LARGE'
       }
     };
 
@@ -1885,6 +1961,94 @@
       } else {
         root.style.setProperty('--led-bg-composite', `radial-gradient(circle at 20% 20%, rgba(255,255,255,0.10) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%)`);
       }
+
+      // Áp dụng vị trí Câu hỏi Hàng ngang & Câu hỏi Từ khóa Hàng dọc
+      applyLedLayoutPositions(theme);
+    }
+
+    function applyLedLayoutPositions(theme) {
+      const rowQPos = theme.rowQPos || 'TOP';
+      const kwQPos = theme.kwQPos || 'TOP_WITH_ROW_Q';
+      const qFontSize = theme.qFontSize || 'LARGE';
+
+      const blockQ = document.getElementById('led-block-question');
+      const blockGrid = document.getElementById('led-block-grid');
+      const subKwClue = document.getElementById('led-subblock-kw-clue');
+      const subGridBody = document.getElementById('led-subblock-grid-body');
+      const activeQText = document.getElementById('active-question-text');
+      const kwHintText = document.getElementById('keyword-hint-text');
+
+      if (!blockQ || !blockGrid || !subKwClue || !subGridBody) return;
+
+      // 1. Vị trí khối Câu hỏi Hàng ngang (TOP = trên lưới ô chữ, BOTTOM = dưới lưới ô chữ)
+      if (rowQPos === 'BOTTOM') {
+        blockGrid.style.order = '1';
+        blockQ.style.order = '2';
+      } else {
+        blockQ.style.order = '1';
+        blockGrid.style.order = '2';
+      }
+
+      // 2. Vị trí Câu hỏi / Gợi ý Từ khóa Hàng dọc
+      if (kwQPos === 'TOP_WITH_ROW_Q') {
+        // Đưa thẳng vào ngay dưới ô câu hỏi hàng ngang trong khối trên cùng
+        const qBoxWrapper = activeQText.parentElement;
+        if (qBoxWrapper && subKwClue.parentElement !== blockQ) {
+          qBoxWrapper.insertAdjacentElement('afterend', subKwClue);
+        }
+        subKwClue.style.order = '0';
+        subGridBody.style.order = '2';
+      } else if (kwQPos === 'BELOW_GRID') {
+        if (subKwClue.parentElement !== blockGrid) {
+          blockGrid.appendChild(subKwClue);
+        }
+        subGridBody.style.order = '2';
+        subKwClue.style.order = '3';
+      } else {
+        // ABOVE_GRID: nằm phía trên lưới ô chữ
+        if (subKwClue.parentElement !== blockGrid) {
+          blockGrid.insertBefore(subKwClue, subGridBody);
+        }
+        subKwClue.style.order = '2';
+        subGridBody.style.order = '3';
+      }
+
+      // 3. Cỡ chữ câu hỏi trên màn LED
+      if (activeQText && kwHintText) {
+        activeQText.classList.remove('text-base', 'md:text-lg', 'text-lg', 'md:text-xl', 'text-xl', 'md:text-2xl');
+        kwHintText.classList.remove('text-sm', 'text-base', 'md:text-lg', 'text-lg', 'md:text-xl');
+        if (qFontSize === 'XLARGE') {
+          activeQText.classList.add('text-xl', 'md:text-2xl');
+          kwHintText.classList.add('text-lg', 'md:text-xl');
+        } else if (qFontSize === 'LARGE') {
+          activeQText.classList.add('text-lg', 'md:text-xl');
+          kwHintText.classList.add('text-base', 'md:text-lg');
+        } else {
+          activeQText.classList.add('text-base', 'md:text-lg');
+          kwHintText.classList.add('text-sm');
+        }
+      }
+
+      // Cập nhật trạng thái nút chọn nhanh trên thanh bar
+      const btnAllTop = document.getElementById('btn-layout-all-top');
+      const btnSplitTop = document.getElementById('btn-layout-split-top');
+      const btnClassic = document.getElementById('btn-layout-classic');
+      if (btnAllTop && btnSplitTop && btnClassic) {
+        const activeCls = 'px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black transition';
+        const idleCls = 'px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition';
+        btnAllTop.className = (rowQPos === 'TOP' && kwQPos === 'TOP_WITH_ROW_Q') ? activeCls : idleCls;
+        btnSplitTop.className = (rowQPos === 'TOP' && kwQPos === 'ABOVE_GRID') ? activeCls : idleCls;
+        btnClassic.className = (rowQPos === 'BOTTOM') ? activeCls : idleCls;
+      }
+    }
+
+    function quickSetLedPositions(rowQPos, kwQPos) {
+      currentLedTheme.rowQPos = rowQPos;
+      currentLedTheme.kwQPos = kwQPos;
+      applyLedLayoutPositions(currentLedTheme);
+      try {
+        localStorage.setItem('lc_led_theme_v1', JSON.stringify(currentLedTheme));
+      } catch (e) {}
     }
 
     function syncLedModalInputs(theme) {
@@ -1903,6 +2067,9 @@
       document.getElementById('led-val-key').innerText = theme.keyColor;
       document.getElementById('led-bg-overlay-range').value = theme.overlayAlpha;
       document.getElementById('led-bg-overlay-val').innerText = `${theme.overlayAlpha}%`;
+      document.getElementById('led-pos-row-q').value = theme.rowQPos || 'TOP';
+      document.getElementById('led-pos-kw-q').value = theme.kwQPos || 'TOP_WITH_ROW_Q';
+      document.getElementById('led-font-size-q').value = theme.qFontSize || 'LARGE';
       if (theme.bgImage && theme.bgImage.startsWith('http')) {
         document.getElementById('led-bg-url-input').value = theme.bgImage;
       }
@@ -1921,8 +2088,14 @@
     function applyLedPreset(presetName) {
       const p = LED_THEME_PRESETS[presetName] || LED_THEME_PRESETS.ROYAL_BLUE;
       const keepImg = currentLedTheme.bgImage;
+      const keepRowPos = currentLedTheme.rowQPos;
+      const keepKwPos = currentLedTheme.kwQPos;
+      const keepFont = currentLedTheme.qFontSize;
       currentLedTheme = JSON.parse(JSON.stringify(p));
       if (keepImg && presetName !== 'DEFAULT') currentLedTheme.bgImage = keepImg;
+      if (keepRowPos) currentLedTheme.rowQPos = keepRowPos;
+      if (keepKwPos) currentLedTheme.kwQPos = keepKwPos;
+      if (keepFont) currentLedTheme.qFontSize = keepFont;
       syncLedModalInputs(currentLedTheme);
       applyLedThemeToDOM(currentLedTheme);
     }
@@ -1936,6 +2109,9 @@
       currentLedTheme.cellColor = document.getElementById('led-pick-cell').value;
       currentLedTheme.keyColor = document.getElementById('led-pick-key').value;
       currentLedTheme.overlayAlpha = Number(document.getElementById('led-bg-overlay-range').value);
+      currentLedTheme.rowQPos = document.getElementById('led-pos-row-q').value;
+      currentLedTheme.kwQPos = document.getElementById('led-pos-kw-q').value;
+      currentLedTheme.qFontSize = document.getElementById('led-font-size-q').value;
 
       document.getElementById('led-val-bg').innerText = currentLedTheme.bgColor;
       document.getElementById('led-val-card').innerText = currentLedTheme.cardColor;
