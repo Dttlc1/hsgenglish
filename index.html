@@ -488,17 +488,21 @@
           <button onclick="adminRevealCurrentRow()" id="btn-reveal-row" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-black shadow-lg transition flex items-center gap-1.5">
             <i data-lucide="eye" class="w-4 h-4"></i> LẬT Ô CHỮ & CỘNG ĐIỂM (+3Đ)
           </button>
+
+          <button onclick="adminRevealKeywordOfficial()" id="btn-reveal-keyword" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-black shadow-lg transition flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> CÔNG BỐ TỪ KHÓA HÀNG DỌC
+          </button>
         </div>
 
         <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span>Chọn nhanh hàng (nếu cần):</span>
+          <span>Tiến độ 6 hàng ngang:</span>
           <div class="flex gap-1">
-            <button onclick="adminForceSelectRow(0)" id="btn-admin-row-0" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-600 text-xs font-bold text-white">1</button>
-            <button onclick="adminForceSelectRow(1)" id="btn-admin-row-1" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-600 text-xs font-bold text-white">2</button>
-            <button onclick="adminForceSelectRow(2)" id="btn-admin-row-2" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-600 text-xs font-bold text-white">3</button>
-            <button onclick="adminForceSelectRow(3)" id="btn-admin-row-3" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-600 text-xs font-bold text-white">4</button>
-            <button onclick="adminForceSelectRow(4)" id="btn-admin-row-4" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-600 text-xs font-bold text-white">5</button>
-            <button onclick="adminForceSelectRow(5)" id="btn-admin-row-5" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-600 text-xs font-bold text-white">6</button>
+            <span id="btn-admin-row-0" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold text-white flex items-center justify-center">1</span>
+            <span id="btn-admin-row-1" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold text-white flex items-center justify-center">2</span>
+            <span id="btn-admin-row-2" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold text-white flex items-center justify-center">3</span>
+            <span id="btn-admin-row-3" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold text-white flex items-center justify-center">4</span>
+            <span id="btn-admin-row-4" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold text-white flex items-center justify-center">5</span>
+            <span id="btn-admin-row-5" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold text-white flex items-center justify-center">6</span>
           </div>
         </div>
       </div>
@@ -524,7 +528,7 @@
           <i data-lucide="check-circle" class="w-4 h-4"></i> CHẤM ĐÚNG (+<span id="judge-award-pts">12</span> ĐIỂM)
         </button>
         <button onclick="judgeKeywordResult(false)" class="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-rose-300 border border-rose-300 font-black text-xs shadow-lg flex items-center gap-1.5 transition">
-          <i data-lucide="x-circle" class="w-4 h-4"></i> TRẢ LỜI SAI (KHÓA QUYỀN ĐỘI NÀY)
+          <i data-lucide="x-circle" class="w-4 h-4"></i> TRẢ LỜI SAI / QUÁ GIỜ (MẤT QUYỀN GIẢI TỪ KHÓA)
         </button>
       </div>
     </div>
@@ -629,7 +633,7 @@
                   <i data-lucide="bell" class="w-4 h-4"></i> SOLVE THE VERTICAL KEYWORD (GIẢI TỪ KHÓA)
                 </h4>
                 <p id="buzzer-rule-hint" class="text-xs text-slate-400">
-                  Theo Thể lệ QĐ 1226: Chỉ được bấm chuông <strong>sau khi mở ít nhất 01 hàng ngang</strong>. Mỗi đội chỉ có <strong>01 quyền duy nhất</strong>!
+                  Theo Thể lệ QĐ 1226: Mỗi đội chỉ được giải từ khóa <strong>01 lần</strong> (sau khi mở ít nhất 01 hàng ngang). Sai/quá giờ sẽ mất quyền giải từ khóa nhưng <strong>vẫn được giải tiếp các hàng ngang</strong>!
                 </p>
               </div>
               <button onclick="pressKeywordBuzzer()" id="btn-keyword-buzzer" class="buzzer-btn px-7 py-3.5 rounded-2xl text-white font-black text-sm tracking-wider uppercase shrink-0">
@@ -1430,7 +1434,13 @@
       document.getElementById('current-kw-points').innerText = openedCount === 0
         ? 'Mở sau Hàng 01 (12 điểm)'
         : `${kwPts} điểm`;
-      document.getElementById('keyword-solved-badge').classList.toggle('hidden', !kwSolved);
+      const kwBadgeEl = document.getElementById('keyword-solved-badge');
+      kwBadgeEl.classList.toggle('hidden', !kwSolved);
+      if (kwSolved) {
+        kwBadgeEl.innerText = matchState.keyword.solvedBy === 'MC_ANNOUNCED'
+          ? '★ KEYWORD REVEALED BY MC'
+          : `★ SOLVED BY ${matchState.teams[matchState.keyword.solvedBy]?.name || matchState.keyword.solvedBy}`;
+      }
       document.getElementById('secret-kw-display').innerText = kwClean;
 
       renderVerticalCrosswordGrid();
@@ -1450,15 +1460,22 @@
           btnReveal.disabled = (matchState.activeRowIndex < 0 || matchState.rows[matchState.activeRowIndex]?.revealed);
         }
 
+        const btnRevKw = document.getElementById('btn-reveal-keyword');
+        if (btnRevKw) {
+          btnRevKw.disabled = kwSolved;
+          btnRevKw.innerHTML = kwSolved
+            ? '<i data-lucide="check-circle" class="w-4 h-4"></i> TỪ KHÓA ĐÃ MỞ'
+            : '<i data-lucide="sparkles" class="w-4 h-4"></i> CÔNG BỐ TỪ KHÓA HÀNG DỌC';
+        }
         for (let i = 0; i < 6; i++) {
           const btn = document.getElementById(`btn-admin-row-${i}`);
           if (!btn) continue;
-          if (i === matchState.activeRowIndex) {
-            btn.className = 'w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-black text-xs';
+          if (i === matchState.activeRowIndex && !matchState.rows[i]?.revealed) {
+            btn.className = 'w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center';
           } else if (matchState.rows[i]?.revealed) {
-            btn.className = 'w-7 h-7 rounded-lg bg-emerald-700 text-white font-bold text-xs';
+            btn.className = 'w-7 h-7 rounded-lg bg-emerald-700 text-white font-bold text-xs flex items-center justify-center';
           } else {
-            btn.className = 'w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-600 text-white font-bold text-xs';
+            btn.className = 'w-7 h-7 rounded-lg bg-slate-800 text-slate-400 font-bold text-xs flex items-center justify-center';
           }
         }
         if (window.lucide) lucide.createIcons();
@@ -1486,33 +1503,31 @@
 
       if (currentUserRole.startsWith('TEAM_')) {
         const myTeam = matchState.teams[currentUserRole];
-        const isEliminated = Boolean(myTeam.kwLocked);
-        const canAnswer = !isEliminated && matchState.rowStatus === 'ANSWERING' && getServerNow() < Number(matchState.timerEndAt);
+        const kwUsed = Boolean(myTeam.kwLocked);
+        const canAnswer = matchState.rowStatus === 'ANSWERING' && getServerNow() < Number(matchState.timerEndAt);
         const ansInput = document.getElementById('team-answer-input');
         const ansBtn = document.getElementById('btn-submit-row-answer');
         ansInput.disabled = !canAnswer;
         ansBtn.disabled = !canAnswer;
 
-        if (isEliminated) {
-          ansInput.placeholder = 'ĐỘI BẠN ĐÃ BỊ LOẠI KHỎI PHẦN THI DO TRẢ LỜI SAI TỪ KHÓA HÀNG DỌC';
-          document.getElementById('team-submission-feedback').innerHTML =
-            '<span class="text-rose-400 font-bold">⛔ Theo Thể lệ QĐ 1226: Đội trả lời sai Từ khóa hàng dọc phải dừng cuộc chơi tại phần thi này (không được trả lời các hàng ngang tiếp theo).</span>';
-        } else {
-          ansInput.placeholder = 'Type your English answer here...';
-          document.getElementById('team-submission-feedback').innerText = myTeam.currentAns
-            ? `✓ Đã gửi đáp án của đội bạn: "${myTeam.currentAns}"`
-            : '';
+        ansInput.placeholder = 'Type your English answer here...';
+        let fbHtml = myTeam.currentAns
+          ? `<span class="text-emerald-300">✓ Đã gửi đáp án hàng ngang: "<strong>${myTeam.currentAns}</strong>"</span>`
+          : '';
+        if (kwUsed) {
+          fbHtml += `${fbHtml ? ' &nbsp;|&nbsp; ' : ''}<span class="text-amber-300">ℹ️ Đội bạn đã dùng lượt giải Từ khóa (vẫn tiếp tục thi các hàng ngang còn lại).</span>`;
         }
+        document.getElementById('team-submission-feedback').innerHTML = fbHtml;
 
         const buzzerBtn = document.getElementById('btn-keyword-buzzer');
         const noRowOpenedYet = openedCount < 1;
-        const buzzerLocked = noRowOpenedYet || kwSolved || isEliminated || Boolean(matchState.buzzer && matchState.buzzer.activeTeam);
+        const buzzerLocked = noRowOpenedYet || kwSolved || kwUsed || Boolean(matchState.buzzer && matchState.buzzer.activeTeam);
         buzzerBtn.disabled = buzzerLocked;
 
-        if (isEliminated) {
-          buzzerBtn.innerText = '⛔ ĐÃ DỪNG CUỘC CHƠI';
-        } else if (kwSolved) {
-          buzzerBtn.innerText = 'TỪ KHÓA ĐÃ ĐƯỢC GIẢI';
+        if (kwSolved) {
+          buzzerBtn.innerText = 'TỪ KHÓA ĐÃ KẾT THÚC';
+        } else if (kwUsed) {
+          buzzerBtn.innerText = 'ĐÃ DÙNG LƯỢT GIẢI TỪ KHÓA';
         } else if (noRowOpenedYet) {
           buzzerBtn.innerText = 'CHỜ MỞ HÀNG NGANG 1';
         } else {
@@ -1540,9 +1555,10 @@
         Object.keys(matchState.teams).forEach(tKey => {
           const t = matchState.teams[tKey];
           ansList.innerHTML += `
-            <div class="p-2 rounded-lg bg-slate-950 border ${t.kwLocked ? 'border-rose-900/70 opacity-60' : 'border-slate-800'}">
+            <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
               <span class="text-slate-400 block truncate">${t.name}</span>
-              <strong class="mono ${t.kwLocked ? 'text-rose-400 text-[11px]' : 'text-amber-300'}">${t.kwLocked ? '⛔ ĐÃ DỪNG CHƠI' : (t.currentAns || '—')}</strong>
+              <strong class="mono text-amber-300">${t.currentAns || '—'}</strong>
+              ${t.kwLocked ? '<span class="block text-[10px] text-rose-400">Hết quyền từ khóa</span>' : ''}
             </div>
           `;
         });
@@ -1563,7 +1579,7 @@
               } font-black text-xs flex items-center justify-center shrink-0">${rank + 1}</span>
               <div class="truncate">
                 <span class="text-xs font-bold text-white block truncate">${tData.name}</span>
-                ${tData.kwLocked ? '<span class="text-[10px] text-rose-400 font-semibold">⛔ Đã dừng chơi (Sai từ khóa)</span>' : ''}
+                ${tData.kwLocked ? '<span class="text-[10px] text-amber-300/90 font-semibold">• Đã dùng lượt giải từ khóa</span>' : ''}
               </div>
             </div>
             <span class="mono font-black text-base text-emerald-400 shrink-0">${tData.score} đ</span>
@@ -1638,10 +1654,7 @@
 
     function submitTeamRowAnswer() {
       if (!currentUserRole || !currentUserRole.startsWith('TEAM_')) return;
-      if (matchState.teams[currentUserRole]?.kwLocked) {
-        alert('Theo Thể lệ QĐ 1226, đội trả lời sai Từ khóa hàng dọc đã dừng cuộc chơi và không được trả lời các hàng ngang tiếp theo!');
-        return;
-      }
+
       if (matchState.rowStatus !== 'ANSWERING' || getServerNow() > Number(matchState.timerEndAt)) {
         alert('Đã hết thời gian trả lời hàng ngang này!');
         return;
@@ -1688,14 +1701,26 @@
       const teamId = nextState.buzzer.activeTeam;
       const pts = getKeywordRewardPoints(nextState.buzzer.openedCountAtBuzz);
 
+      // Mỗi đội chỉ được giải từ khóa 01 lần duy nhất
+      nextState.teams[teamId].kwLocked = true;
+
       if (isCorrect) {
         nextState.teams[teamId].score += pts;
         nextState.keyword.solvedBy = teamId;
         playRevealSound();
-      } else {
-        nextState.teams[teamId].kwLocked = true;
       }
       nextState.buzzer = { activeTeam: null, timestamp: 0, openedCountAtBuzz: 0 };
+      pushStateUpdate(nextState);
+    }
+
+    function adminRevealKeywordOfficial() {
+      if (currentUserRole !== 'ADMIN') return;
+      if (matchState.keyword.solvedBy) return;
+      if (!confirm('Công bố Từ khóa hàng dọc trên màn hình chiếu LED?')) return;
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      nextState.keyword.solvedBy = 'MC_ANNOUNCED';
+      nextState.buzzer = { activeTeam: null, timestamp: 0, openedCountAtBuzz: 0 };
+      playRevealSound();
       pushStateUpdate(nextState);
     }
 
@@ -1715,7 +1740,6 @@
       const wrongSamples = ['FANSIPAN', 'TOURISM', 'CULTURE', 'WRONG', 'MOUNTAIN'];
 
       ['TEAM_2','TEAM_3','TEAM_4','TEAM_5','TEAM_6','TEAM_7','TEAM_8','TEAM_9','TEAM_10'].forEach((tKey, i) => {
-        if (nextState.teams[tKey].kwLocked) return;
         nextState.teams[tKey].currentAns = (i % 3 === 0) ? wrongSamples[i % wrongSamples.length] : correctAns;
         nextState.teams[tKey].ansTime = getServerNow();
       });
@@ -1737,7 +1761,7 @@
       const targetAns = normalizeSpell(row.answer);
 
       Object.keys(nextState.teams).forEach(k => {
-        if (!nextState.teams[k].kwLocked && normalizeSpell(nextState.teams[k].currentAns) === targetAns) {
+        if (normalizeSpell(nextState.teams[k].currentAns) === targetAns) {
           nextState.teams[k].score += 3;
         }
       });
