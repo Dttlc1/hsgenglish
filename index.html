@@ -228,20 +228,21 @@
       order: 2 !important;
     }
 
-    /* ==================== CHẾ ĐỘ SÂN KHẤU CHUẨN 16:9 (BROADCAST FULL-SCREEN) ==================== */
-    body.stage-16x9 {
+    /* ==================== CHẾ ĐỘ SÂN KHẤU LED: 16:9, 16:8, 16:7 (BROADCAST FULL-SCREEN) ==================== */
+    body.stage-mode {
       overflow-x: hidden;
     }
+    body.stage-mode #sync-badge,
+    body.stage-mode #btn-db-config,
+    body.stage-mode #leaderboard-rules-box,
+    body.stage-mode #grid-color-legend {
+      display: none !important;
+    }
+
+    /* 1. Tỷ lệ 16:9 (Widescreen chuẩn) */
     body.stage-16x9 header {
       padding-top: 0.45rem !important;
       padding-bottom: 0.45rem !important;
-    }
-    body.stage-16x9 #sync-badge,
-    body.stage-16x9 #btn-db-config,
-    body.stage-16x9 #led-quick-layout-bar,
-    body.stage-16x9 #leaderboard-rules-box,
-    body.stage-16x9 #grid-color-legend {
-      display: none !important;
     }
     body.stage-16x9 #arena-screen {
       max-width: 1880px !important;
@@ -290,6 +291,109 @@
     }
     body.stage-16x9 #scoreboard-list > div {
       padding: 0.42rem 0.75rem !important;
+    }
+
+    /* 2. Tỷ lệ 16:8 (2:1 - Màn LED ngang rộng) */
+    body.stage-16x8 header {
+      padding-top: 0.35rem !important;
+      padding-bottom: 0.35rem !important;
+    }
+    body.stage-16x8 #arena-screen {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 0.5rem 1.5rem !important;
+      gap: 0.55rem !important;
+    }
+    body.stage-16x8 #arena-main-grid {
+      gap: 1rem !important;
+    }
+    body.stage-16x8 #led-left-column {
+      gap: 0.55rem !important;
+    }
+    body.stage-16x8 #led-block-question {
+      padding: 0.65rem 1.1rem !important;
+      gap: 0.5rem !important;
+    }
+    body.stage-16x8 #led-question-inner-box {
+      min-height: 50px !important;
+      padding: 0.55rem 0.9rem !important;
+    }
+    body.stage-16x8 #led-block-grid {
+      padding: 0.7rem 1.1rem !important;
+      gap: 0.5rem !important;
+    }
+    body.stage-16x8 #led-grid-scroll-wrap {
+      padding-top: 0.5rem !important;
+      padding-bottom: 0.5rem !important;
+      overflow-x: visible !important;
+    }
+    body.stage-16x8 .cw-cell {
+      width: 44px !important;
+      height: 46px !important;
+      font-size: 1.3rem !important;
+    }
+    body.stage-16x8 #leaderboard-card {
+      padding: 0.75rem 0.9rem !important;
+      gap: 0.45rem !important;
+      position: static !important;
+    }
+    body.stage-16x8 #scoreboard-list {
+      gap: 0.28rem !important;
+    }
+    body.stage-16x8 #scoreboard-list > div {
+      padding: 0.32rem 0.65rem !important;
+    }
+
+    /* 3. Tỷ lệ 16:7 (Ultra-Wide - Màn LED sân khấu siêu ngang) */
+    body.stage-16x7 header {
+      padding-top: 0.25rem !important;
+      padding-bottom: 0.25rem !important;
+    }
+    body.stage-16x7 #arena-screen {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 0.35rem 1.75rem !important;
+      gap: 0.45rem !important;
+    }
+    body.stage-16x7 #arena-main-grid {
+      gap: 0.85rem !important;
+    }
+    body.stage-16x7 #led-left-column {
+      gap: 0.45rem !important;
+    }
+    body.stage-16x7 #led-block-question {
+      padding: 0.55rem 1rem !important;
+      gap: 0.4rem !important;
+    }
+    body.stage-16x7 #led-question-inner-box {
+      min-height: 44px !important;
+      padding: 0.45rem 0.85rem !important;
+    }
+    body.stage-16x7 #led-block-grid {
+      padding: 0.55rem 1rem !important;
+      gap: 0.4rem !important;
+    }
+    body.stage-16x7 #led-grid-scroll-wrap {
+      padding-top: 0.35rem !important;
+      padding-bottom: 0.35rem !important;
+      overflow-x: visible !important;
+    }
+    body.stage-16x7 .cw-cell {
+      width: 38px !important;
+      height: 40px !important;
+      font-size: 1.15rem !important;
+    }
+    body.stage-16x7 #leaderboard-card {
+      padding: 0.6rem 0.85rem !important;
+      gap: 0.35rem !important;
+      position: static !important;
+    }
+    body.stage-16x7 #scoreboard-list {
+      gap: 0.22rem !important;
+    }
+    body.stage-16x7 #scoreboard-list > div {
+      padding: 0.24rem 0.6rem !important;
+      font-size: 0.82rem !important;
     }
   </style>
 </head>
@@ -473,9 +577,13 @@
         <button onclick="quickSetLedPositions('BOTTOM', 'ABOVE_GRID')" id="btn-layout-classic" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">
           ⬇️ Câu hỏi ngang dưới lưới
         </button>
-        <button onclick="toggleStage16x9Mode()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black transition">
-          🖥️ Xem thử Sân Khấu 16:9
-        </button>
+        <div class="inline-flex items-center rounded-lg bg-slate-900 p-0.5 border border-slate-700 gap-1">
+          <span class="px-2 text-[11px] font-bold text-amber-300">🖥️ Tỷ lệ LED:</span>
+          <button onclick="setStageAspectRatio('16:9')" id="btn-ratio-16x9" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">16:9</button>
+          <button onclick="setStageAspectRatio('16:8')" id="btn-ratio-16x8" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">16:8</button>
+          <button onclick="setStageAspectRatio('16:7')" id="btn-ratio-16x7" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">16:7</button>
+          <button onclick="setStageAspectRatio('OFF')" id="btn-ratio-off" class="px-2 py-1 rounded-md bg-emerald-600 text-white font-black transition">Mặc định</button>
+        </div>
         <button onclick="openLedThemeModal()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
           ⚙️ Tùy chỉnh màu & cỡ chữ
         </button>
@@ -1044,8 +1152,62 @@
       }
     };
 
+    const FINAL_TEAMS_DATA = {
+      TH: [
+        'Đội 01 - TH Nguyễn Trãi (Phường Yên Bái)',
+        'Đội 02 - TH Bắc Cường (Phường Cam Đường)',
+        'Đội 03 - TH Yên Bình (Xã Yên Bình)',
+        'Đội 04 - TH&THCS Yên Thịnh (Phường Văn Phú)',
+        'Đội 05 - TH Phố Lu (Xã Bảo Thắng)',
+        'Đội 06 - TH Nam Cường (Phường Cam Đường)',
+        'Đội 07 - TH Kim Đồng (Phường Lào Cai)',
+        'Đội 08 - TH và THCS Bản Vược (Xã Bát Xát)',
+        'Đội 09 - TH Võ Lao (Xã Võ Lao)',
+        'Đội 10 - TH Kim Đồng (Phường Yên Bái)'
+      ],
+      THCS: [
+        'Đội 01 - THCS Quang Trung (Phường Yên Bái)',
+        'Đội 02 - PTDTBT TH&THCS Mù Cang Chải (Xã Mù Cang Chải)',
+        'Đội 03 - THCS Lê Hồng Phong (Phường Yên Bái)',
+        'Đội 04 - PTDTNT THCS&THPT Bắc Hà (Bắc Hà)',
+        'Đội 05 - THCS Nghĩa Lộ (Phường Nghĩa Lộ)',
+        'Đội 06 - THCS Phố Lu (Xã Bảo Thắng)',
+        'Đội 07 - PTDTBT TH&THCS Tả Van (Xã Tả Van)',
+        'Đội 08 - THCS Kim Tân (Phường Lào Cai)',
+        'Đội 09 - THCS Lê Quý Đôn (Phường Lào Cai)',
+        'Đội 10 - THCS Mậu A 1 (Xã Mậu A)'
+      ],
+      THPT: [
+        'Đội 01 - THPT Chuyên Nguyễn Tất Thành (Phường Văn Phú)',
+        'Đội 02 - THPT Chuyên Lào Cai (Phường Cam Đường)',
+        'Đội 03 - PTDTNT THCS&THPT Sa Pa (Xã Sa Pa)',
+        'Đội 04 - THPT Lê Hồng Phong (Phường Lào Cai)',
+        'Đội 05 - THPT Cam Đường (Phường Cam Đường)',
+        'Đội 06 - THPT số 1 Sa Pa (Phường Sa Pa)',
+        'Đội 07 - THPT Nghĩa Lộ (Phường Nghĩa Lộ)',
+        'Đội 08 - THPT Thác Bà (Xã Thác Bà)',
+        'Đội 09 - THPT Lào Cai (Phường Lào Cai)',
+        'Đội 10 - THPT Nguyễn Huệ (Phường Yên Bái)'
+      ]
+    };
+
+    function createTeamsForLevel(level) {
+      const teams = {};
+      const list = FINAL_TEAMS_DATA[level] || FINAL_TEAMS_DATA.THPT;
+      for (let i = 1; i <= 10; i++) {
+        teams[`TEAM_${i}`] = {
+          name: list[i - 1],
+          score: 0,
+          kwLocked: false,
+          currentAns: '',
+          ansTime: 0
+        };
+      }
+      return teams;
+    }
+
     function createInitialState(presetKey = 'THPT') {
-      const p = JSON.parse(JSON.stringify(DEMO_PRESETS[presetKey]));
+      const p = JSON.parse(JSON.stringify(DEMO_PRESETS[presetKey] || DEMO_PRESETS.THPT));
       return {
         level: p.level,
         keyword: p.keyword,
@@ -1054,18 +1216,7 @@
         rowStatus: 'IDLE', // IDLE | ANSWERING | LOCKED | REVEALED
         timerEndAt: 0,
         buzzer: { activeTeam: null, timestamp: 0, openedCountAtBuzz: 0 },
-        teams: {
-          TEAM_1: { name: 'Đội 01 - THPT Chuyên Lào Cai', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_2: { name: 'Đội 02 - THPT Số 1 TP Lào Cai', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_3: { name: 'Đội 03 - THPT Số 1 Sa Pa', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_4: { name: 'Đội 04 - THPT Số 1 Bắc Hà', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_5: { name: 'Đội 05 - THPT Số 1 Bảo Thắng', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_6: { name: 'Đội 06 - THPT Số 1 Bát Xát', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_7: { name: 'Đội 07 - THPT Số 1 Văn Bàn', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_8: { name: 'Đội 08 - THPT Số 1 Mường Khương', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_9: { name: 'Đội 09 - THPT Số 1 Si Ma Cai', score: 0, kwLocked: false, currentAns: '', ansTime: 0 },
-          TEAM_10: { name: 'Đội 10 - THPT DTNT Tỉnh', score: 0, kwLocked: false, currentAns: '', ansTime: 0 }
-        }
+        teams: createTeamsForLevel(p.level)
       };
     }
 
@@ -1097,7 +1248,7 @@
     // Mở khóa âm thanh ngay khi người dùng nhấp chuột bất kỳ trên trang (đảm bảo màn LED phát được tiếng)
     document.addEventListener('click', () => { getAudioCtx(); });
 
-    // ==================== ÂM THANH GAMESHOW & NHẠC ĐẾM NGƯỢC HỒI HỘP ====================
+    // ==================== ÂM THANH GAMESHOW & NHẠC ĐẾM NGƯỢC HỒI HỘP (PRO) ====================
     function playTone(freq, type = 'sine', duration = 0.25, delay = 0, vol = 0.22) {
       if (!soundEnabled) return;
       try {
@@ -1116,37 +1267,84 @@
       } catch (e) {}
     }
 
-    // Nhịp nhạc chạy giây kịch tính: nhịp đều ở những giây đầu, dồn dập & cao dần ở 5 giây cuối
+    // Tiếng nhịp tim trầm sâu (Thump-Thump) tạo áp lực tâm lý kiểu "Ai là triệu phú"
+    function playHeartbeat(delay = 0, intensity = 1) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(95 * intensity, ctx.currentTime + delay);
+        osc.frequency.exponentialRampToValueAtTime(36, ctx.currentTime + delay + 0.16);
+        gain.gain.setValueAtTime(0.32, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + 0.19);
+      } catch (e) {}
+    }
+
+    // Nhạc đếm ngược 3 cấp độ kịch tính tự động theo số giây còn lại
     function playCountdownTick(sec) {
       if (!soundEnabled) return;
-      if (sec > 5) {
-        // Nhịp nền trầm ấm kết hợp tiếng tích tắc gameshow
-        playTone(130.81, 'triangle', 0.16, 0, 0.16); // Bass C3
-        playTone(523.25, 'sine', 0.08, 0, 0.11);     // Tick C5
+
+      if (sec > 10) {
+        // CẤP 1 (> 10s): Nhịp tim trầm + Bass nền hồi hộp + Tích tắc kim loại
+        playHeartbeat(0, 1.0);
+        playTone(73.42, 'triangle', 0.35, 0, 0.18);     // Bass D2 trầm sâu
+        playTone(880, 'sine', 0.04, 0, 0.08);          // Tick kim loại sắc
+        playTone(110.0, 'sine', 0.22, 0.5, 0.12);      // Nhịp lót nửa giây (A2)
+      } else if (sec > 5) {
+        // CẤP 2 (10s -> 6s): Nhịp tim đập đôi (Thump-Thump) + Bass dồn 2 nhịp/giây
+        playHeartbeat(0, 1.05);
+        playHeartbeat(0.22, 1.15);
+        playTone(82.41, 'sawtooth', 0.22, 0, 0.15);    // Bass E2 căng thẳng
+        playTone(98.00, 'sawtooth', 0.22, 0.5, 0.15);  // Bass G2 nâng tông
+        playTone(1046.5, 'triangle', 0.06, 0, 0.13);   // Tiếng bíp cảnh báo nhẹ
       } else if (sec >= 1) {
-        // 5 giây cuối: Nhịp đôi gấp gáp (0.0s và 0.25s) + tăng cao độ dồn dập tạo sự hồi hộp
-        const pitchBoost = (6 - sec) * 50;
-        playTone(146.83 + pitchBoost * 0.4, 'sawtooth', 0.18, 0, 0.20);
-        playTone(659.25 + pitchBoost, 'triangle', 0.12, 0, 0.24);
-        playTone(880 + pitchBoost, 'sine', 0.10, 0.25, 0.18); // Nhịp phụ nửa giây
+        // CẤP 3 (5s cuối): Cao trào dồn dập 4 nhịp/giây + Cao độ leo thang liên tục
+        const boost = (6 - sec) * 55;
+        playHeartbeat(0, 1.2);
+        playHeartbeat(0.25, 1.25);
+        playTone(110 + boost * 0.5, 'sawtooth', 0.18, 0, 0.22);
+        playTone(783.99 + boost, 'triangle', 0.11, 0, 0.25);      // Bíp chính
+        playTone(987.77 + boost, 'sine', 0.09, 0.25, 0.20);       // Bíp nhịp 0.25s
+        playTone(1174.66 + boost, 'sine', 0.08, 0.50, 0.22);      // Bíp nhịp 0.50s
+        playTone(1318.51 + boost, 'sine', 0.08, 0.75, 0.20);      // Bíp nhịp 0.75s
       }
     }
 
+    // Tiếng còi trầm báo hết giờ
     function playTimeUpSound() {
-      playTone(220, 'sawtooth', 0.45, 0, 0.26);
-      playTone(164.81, 'sawtooth', 0.65, 0.15, 0.26);
+      playTone(146.83, 'sawtooth', 0.55, 0, 0.30);
+      playTone(110.00, 'sawtooth', 0.75, 0.12, 0.32);
+      playTone(73.42, 'triangle', 0.85, 0.20, 0.35);
     }
 
+    // Tiếng chuông giành quyền trả lời từ khóa vang dội
     function playBuzzerSound() {
-      playTone(523.25, 'triangle', 0.18, 0, 0.28);
-      playTone(659.25, 'triangle', 0.18, 0.12, 0.28);
-      playTone(783.99, 'triangle', 0.35, 0.24, 0.30);
+      playTone(523.25, 'sawtooth', 0.18, 0, 0.26);
+      playTone(659.25, 'sawtooth', 0.18, 0.09, 0.28);
+      playTone(783.99, 'sawtooth', 0.22, 0.18, 0.30);
+      playTone(1046.50, 'triangle', 0.45, 0.27, 0.35);
     }
 
+    // Tiếng nhạc hiệu lật ô chữ / mở từ khóa chiến thắng
     function playRevealSound() {
-      playTone(440, 'sine', 0.15, 0, 0.24);
-      playTone(554.37, 'sine', 0.15, 0.1, 0.24);
-      playTone(659.25, 'sine', 0.3, 0.2, 0.26);
+      playTone(523.25, 'triangle', 0.16, 0, 0.26);
+      playTone(659.25, 'triangle', 0.16, 0.10, 0.26);
+      playTone(783.99, 'triangle', 0.18, 0.20, 0.28);
+      playTone(1046.50, 'triangle', 0.45, 0.30, 0.32);
+    }
+
+    // Tiếng nhạc buồn kịch tính khi đội bấm chuông trả lời SAI từ khóa
+    function playWrongKeywordSound() {
+      playTone(196.00, 'sawtooth', 0.30, 0, 0.26);
+      playTone(155.56, 'sawtooth', 0.35, 0.22, 0.28);
+      playTone(130.81, 'sawtooth', 0.55, 0.44, 0.30);
     }
 
     function toggleSound() {
@@ -1281,8 +1479,8 @@
       const isTeam = role.startsWith('TEAM_');
       document.body.classList.toggle('team-mode', isTeam);
       arena.classList.toggle('projector-mode', role === 'PROJECTOR');
-      if (role === 'PROJECTOR' && currentLedTheme.stage16x9 === undefined) {
-        currentLedTheme.stage16x9 = true;
+      if (role === 'PROJECTOR' && !currentLedTheme.stageRatio) {
+        currentLedTheme.stageRatio = '16:9';
       }
       const buzzBtnTop = document.getElementById('btn-keyword-buzzer');
       if (buzzBtnTop) buzzBtnTop.classList.toggle('hidden', !isTeam);
@@ -1320,7 +1518,7 @@
 
     function logout() {
       currentUserRole = null;
-      document.body.classList.remove('stage-16x9', 'team-mode');
+      document.body.classList.remove('stage-mode', 'stage-16x9', 'stage-16x8', 'stage-16x7', 'team-mode');
       document.getElementById('arena-screen').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
       document.getElementById('user-role-badge').classList.add('hidden');
@@ -1749,6 +1947,8 @@
         nextState.teams[teamId].score += pts;
         nextState.keyword.solvedBy = teamId;
         playRevealSound();
+      } else {
+        playWrongKeywordSound();
       }
       nextState.buzzer = { activeTeam: null, timestamp: 0, openedCountAtBuzz: 0 };
       pushStateUpdate(nextState);
@@ -2117,8 +2317,8 @@
       const rowQPos = theme.rowQPos || 'TOP';
       const kwQPos = theme.kwQPos || 'TOP_WITH_ROW_Q';
       const qFontSize = theme.qFontSize || 'LARGE';
-      const is16x9 = Boolean(theme.stage16x9) && Boolean(currentUserRole);
-      document.body.classList.toggle('stage-16x9', is16x9);
+      const ratio = currentUserRole ? (theme.stageRatio || (theme.stage16x9 ? '16:9' : 'OFF')) : 'OFF';
+      updateStageAspectClasses(ratio);
 
       const blockQ = document.getElementById('led-block-question');
       const blockGrid = document.getElementById('led-block-grid');
@@ -2173,12 +2373,33 @@
       }
     }
 
-    function toggleStage16x9Mode() {
-      currentLedTheme.stage16x9 = !Boolean(currentLedTheme.stage16x9);
+    function updateStageAspectClasses(ratio) {
+      document.body.classList.remove('stage-mode', 'stage-16x9', 'stage-16x8', 'stage-16x7');
+      if (ratio && ratio !== 'OFF') {
+        document.body.classList.add('stage-mode', 'stage-' + ratio.replace(':', 'x'));
+      }
+      ['16x9', '16x8', '16x7', 'off'].forEach(k => {
+        const btn = document.getElementById('btn-ratio-' + k);
+        if (!btn) return;
+        const isActive = (!ratio || ratio === 'OFF') ? (k === 'off') : (ratio.replace(':', 'x') === k);
+        btn.className = isActive
+          ? 'px-2.5 py-1 rounded-md bg-emerald-600 text-white font-black transition'
+          : 'px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition';
+      });
+    }
+
+    function setStageAspectRatio(ratio) {
+      currentLedTheme.stageRatio = ratio;
+      currentLedTheme.stage16x9 = (ratio !== 'OFF');
       applyLedLayoutPositions(currentLedTheme);
       try {
         localStorage.setItem('lc_led_theme_v1', JSON.stringify(currentLedTheme));
       } catch (e) {}
+    }
+
+    function toggleStage16x9Mode() {
+      const cur = currentLedTheme.stageRatio || 'OFF';
+      setStageAspectRatio(cur === '16:9' ? 'OFF' : '16:9');
     }
 
     function quickSetLedPositions(rowQPos, kwQPos) {
