@@ -170,7 +170,6 @@
     .led-main-text {
       color: var(--led-text-main) !important;
     }
-    /* Đảm bảo toàn bộ chữ trong arena-screen ăn theo màu chữ tùy chỉnh nếu không phải badge đặc biệt */
     #arena-screen .glass-card h1,
     #arena-screen .glass-card h2,
     #arena-screen .glass-card h3,
@@ -186,7 +185,6 @@
       color: var(--led-text-accent) !important;
     }
 
-    /* Làm mờ/trong suốt các box khung vùng ô chữ để nhìn xuyên thấy ảnh nền rõ nét, làm nổi bật các ô chữ */
     .glass-card {
       background: rgba(15, 23, 42, 0.35) !important;
       backdrop-filter: blur(6px) !important;
@@ -214,7 +212,6 @@
     body.team-mode #led-left-column {
       width: 100% !important;
     }
-    /* Ẩn bảng xếp hạng, chú thích màu, thể lệ để màn hình đội thi gọn gàng, giữ lại lưới ô chữ ở dưới cùng */
     body.team-mode #leaderboard-card,
     body.team-mode #grid-color-legend,
     body.team-mode #buzzer-rule-hint,
@@ -228,174 +225,59 @@
       order: 2 !important;
     }
 
-    /* ==================== CHẾ ĐỘ SÂN KHẤU LED: 16:9, 16:8, 16:7 (BROADCAST FULL-SCREEN) ==================== */
+    /* ==================== CHẾ ĐỘ SÂN KHẤU LED: 16:9, 16:8, 16:7 ==================== */
     body.stage-mode {
       overflow-x: hidden;
     }
     body.stage-mode #sync-badge,
-    body.stage-mode #btn-db-config,
     body.stage-mode #leaderboard-rules-box,
     body.stage-mode #grid-color-legend {
       display: none !important;
     }
 
-    /* 1. Tỷ lệ 16:9 (Widescreen chuẩn) */
-    body.stage-16x9 header {
-      padding-top: 0.45rem !important;
-      padding-bottom: 0.45rem !important;
-    }
-    body.stage-16x9 #arena-screen {
-      max-width: 1880px !important;
-      width: 100% !important;
-      padding: 0.75rem 1.5rem !important;
-      gap: 0.75rem !important;
-    }
-    body.stage-16x9 #arena-main-grid {
-      gap: 1.25rem !important;
-    }
-    body.stage-16x9 #led-left-column {
-      gap: 0.75rem !important;
-    }
-    body.stage-16x9 #led-block-question {
-      padding: 0.85rem 1.25rem !important;
-      gap: 0.65rem !important;
-    }
-    body.stage-16x9 #led-question-inner-box {
-      min-height: 60px !important;
-      padding: 0.75rem 1rem !important;
-    }
-    body.stage-16x9 #led-block-grid {
-      padding: 0.9rem 1.25rem !important;
-      gap: 0.65rem !important;
-    }
-    body.stage-16x9 #led-subblock-kw-clue {
-      padding: 0.65rem 1rem !important;
-    }
-    body.stage-16x9 #led-grid-scroll-wrap {
-      padding-top: 0.75rem !important;
-      padding-bottom: 0.75rem !important;
-      overflow-x: visible !important;
-    }
-    body.stage-16x9 .cw-cell {
-      width: 50px !important;
-      height: 52px !important;
-      font-size: 1.45rem !important;
-    }
-    body.stage-16x9 #leaderboard-card {
-      padding: 0.9rem 1rem !important;
-      gap: 0.55rem !important;
-      position: static !important;
-    }
-    body.stage-16x9 #scoreboard-list {
-      gap: 0.35rem !important;
-    }
-    body.stage-16x9 #scoreboard-list > div {
-      padding: 0.42rem 0.75rem !important;
-    }
+    /* 1. Tỷ lệ 16:9 */
+    body.stage-16x9 header { padding-top: 0.45rem !important; padding-bottom: 0.45rem !important; }
+    body.stage-16x9 #arena-screen { max-width: 1880px !important; width: 100% !important; padding: 0.75rem 1.5rem !important; gap: 0.75rem !important; }
+    body.stage-16x9 #arena-main-grid { gap: 1.25rem !important; }
+    body.stage-16x9 #led-left-column { gap: 0.75rem !important; }
+    body.stage-16x9 #led-block-question { padding: 0.85rem 1.25rem !important; gap: 0.65rem !important; }
+    body.stage-16x9 #led-question-inner-box { min-height: 60px !important; padding: 0.75rem 1rem !important; }
+    body.stage-16x9 #led-block-grid { padding: 0.9rem 1.25rem !important; gap: 0.65rem !important; }
+    body.stage-16x9 #led-subblock-kw-clue { padding: 0.65rem 1rem !important; }
+    body.stage-16x9 #led-grid-scroll-wrap { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; overflow-x: visible !important; }
+    body.stage-16x9 .cw-cell { width: 50px !important; height: 52px !important; font-size: 1.45rem !important; }
+    body.stage-16x9 #leaderboard-card { padding: 0.9rem 1rem !important; gap: 0.55rem !important; position: static !important; }
+    body.stage-16x9 #scoreboard-list { gap: 0.35rem !important; }
+    body.stage-16x9 #scoreboard-list > div { padding: 0.42rem 0.75rem !important; }
 
-    /* 2. Tỷ lệ 16:8 (2:1 - Màn LED ngang rộng) */
-    body.stage-16x8 header {
-      padding-top: 0.35rem !important;
-      padding-bottom: 0.35rem !important;
-    }
-    body.stage-16x8 #arena-screen {
-      max-width: 100% !important;
-      width: 100% !important;
-      padding: 0.5rem 1.5rem !important;
-      gap: 0.55rem !important;
-    }
-    body.stage-16x8 #arena-main-grid {
-      gap: 1rem !important;
-    }
-    body.stage-16x8 #led-left-column {
-      gap: 0.55rem !important;
-    }
-    body.stage-16x8 #led-block-question {
-      padding: 0.65rem 1.1rem !important;
-      gap: 0.5rem !important;
-    }
-    body.stage-16x8 #led-question-inner-box {
-      min-height: 50px !important;
-      padding: 0.55rem 0.9rem !important;
-    }
-    body.stage-16x8 #led-block-grid {
-      padding: 0.7rem 1.1rem !important;
-      gap: 0.5rem !important;
-    }
-    body.stage-16x8 #led-grid-scroll-wrap {
-      padding-top: 0.5rem !important;
-      padding-bottom: 0.5rem !important;
-      overflow-x: visible !important;
-    }
-    body.stage-16x8 .cw-cell {
-      width: 44px !important;
-      height: 46px !important;
-      font-size: 1.3rem !important;
-    }
-    body.stage-16x8 #leaderboard-card {
-      padding: 0.75rem 0.9rem !important;
-      gap: 0.45rem !important;
-      position: static !important;
-    }
-    body.stage-16x8 #scoreboard-list {
-      gap: 0.28rem !important;
-    }
-    body.stage-16x8 #scoreboard-list > div {
-      padding: 0.32rem 0.65rem !important;
-    }
+    /* 2. Tỷ lệ 16:8 */
+    body.stage-16x8 header { padding-top: 0.35rem !important; padding-bottom: 0.35rem !important; }
+    body.stage-16x8 #arena-screen { max-width: 100% !important; width: 100% !important; padding: 0.5rem 1.5rem !important; gap: 0.55rem !important; }
+    body.stage-16x8 #arena-main-grid { gap: 1rem !important; }
+    body.stage-16x8 #led-left-column { gap: 0.55rem !important; }
+    body.stage-16x8 #led-block-question { padding: 0.65rem 1.1rem !important; gap: 0.5rem !important; }
+    body.stage-16x8 #led-question-inner-box { min-height: 50px !important; padding: 0.55rem 0.9rem !important; }
+    body.stage-16x8 #led-block-grid { padding: 0.7rem 1.1rem !important; gap: 0.5rem !important; }
+    body.stage-16x8 #led-grid-scroll-wrap { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; overflow-x: visible !important; }
+    body.stage-16x8 .cw-cell { width: 44px !important; height: 46px !important; font-size: 1.3rem !important; }
+    body.stage-16x8 #leaderboard-card { padding: 0.75rem 0.9rem !important; gap: 0.45rem !important; position: static !important; }
+    body.stage-16x8 #scoreboard-list { gap: 0.28rem !important; }
+    body.stage-16x8 #scoreboard-list > div { padding: 0.32rem 0.65rem !important; }
 
-    /* 3. Tỷ lệ 16:7 (Ultra-Wide - Màn LED sân khấu siêu ngang) */
-    body.stage-16x7 header {
-      padding-top: 0.25rem !important;
-      padding-bottom: 0.25rem !important;
-    }
-    body.stage-16x7 #arena-screen {
-      max-width: 100% !important;
-      width: 100% !important;
-      padding: 0.35rem 1.75rem !important;
-      gap: 0.45rem !important;
-    }
-    body.stage-16x7 #arena-main-grid {
-      gap: 0.85rem !important;
-    }
-    body.stage-16x7 #led-left-column {
-      gap: 0.45rem !important;
-    }
-    body.stage-16x7 #led-block-question {
-      padding: 0.55rem 1rem !important;
-      gap: 0.4rem !important;
-    }
-    body.stage-16x7 #led-question-inner-box {
-      min-height: 44px !important;
-      padding: 0.45rem 0.85rem !important;
-    }
-    body.stage-16x7 #led-block-grid {
-      padding: 0.55rem 1rem !important;
-      gap: 0.4rem !important;
-    }
-    body.stage-16x7 #led-grid-scroll-wrap {
-      padding-top: 0.35rem !important;
-      padding-bottom: 0.35rem !important;
-      overflow-x: visible !important;
-    }
-    body.stage-16x7 .cw-cell {
-      width: 38px !important;
-      height: 40px !important;
-      font-size: 1.15rem !important;
-    }
-    body.stage-16x7 #leaderboard-card {
-      padding: 0.6rem 0.85rem !important;
-      gap: 0.35rem !important;
-      position: static !important;
-    }
-    body.stage-16x7 #scoreboard-list {
-      gap: 0.22rem !important;
-    }
-    body.stage-16x7 #scoreboard-list > div {
-      padding: 0.24rem 0.6rem !important;
-      font-size: 0.82rem !important;
-    }
-    /* Tăng độ tương phản & rõ nét thông tin trọng tâm trên màn hình LED */
+    /* 3. Tỷ lệ 16:7 */
+    body.stage-16x7 header { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+    body.stage-16x7 #arena-screen { max-width: 100% !important; width: 100% !important; padding: 0.35rem 1.75rem !important; gap: 0.45rem !important; }
+    body.stage-16x7 #arena-main-grid { gap: 0.85rem !important; }
+    body.stage-16x7 #led-left-column { gap: 0.45rem !important; }
+    body.stage-16x7 #led-block-question { padding: 0.55rem 1rem !important; gap: 0.4rem !important; }
+    body.stage-16x7 #led-question-inner-box { min-height: 44px !important; padding: 0.45rem 0.85rem !important; }
+    body.stage-16x7 #led-block-grid { padding: 0.55rem 1rem !important; gap: 0.4rem !important; }
+    body.stage-16x7 #led-grid-scroll-wrap { padding-top: 0.35rem !important; padding-bottom: 0.35rem !important; overflow-x: visible !important; }
+    body.stage-16x7 .cw-cell { width: 38px !important; height: 40px !important; font-size: 1.15rem !important; }
+    body.stage-16x7 #leaderboard-card { padding: 0.6rem 0.85rem !important; gap: 0.35rem !important; position: static !important; }
+    body.stage-16x7 #scoreboard-list { gap: 0.22rem !important; }
+    body.stage-16x7 #scoreboard-list > div { padding: 0.24rem 0.6rem !important; font-size: 0.82rem !important; }
+
     body.stage-mode #led-block-question,
     body.stage-mode #led-block-grid,
     body.stage-mode #leaderboard-card {
@@ -425,7 +307,6 @@
   <header class="led-surface-box backdrop-blur-md border-b px-4 py-3 sticky top-0 z-40 shadow-xl">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <!-- Biểu trưng Đỉnh Fansipan & Lào Cai -->
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 p-0.5 shadow-lg shadow-amber-500/20 shrink-0">
           <div class="w-full h-full bg-slate-950 rounded-[14px] flex flex-col items-center justify-center">
             <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -439,15 +320,13 @@
             <span class="heading-font font-black text-lg sm:text-xl md:text-2xl lg:text-3xl text-white tracking-wide uppercase drop-shadow">
               PART 2: OBSTACLE COURSE <span class="text-amber-400">• VƯỢT CHƯỚNG NGẠI VẬT</span>
             </span>
-
           </div>
-
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Trạng thái đồng bộ Firebase -->
-        <div id="sync-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-xs font-semibold">
+        <!-- Trạng thái đồng bộ Firebase (Cố định dự án HSG English) -->
+        <div id="sync-badge" title="Máy chủ cố định: hsgenglish-a2c68-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-xs font-semibold">
           <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           <span id="sync-text" class="text-slate-200">Đang kết nối Firebase...</span>
         </div>
@@ -470,10 +349,6 @@
           <span id="current-role-label">Chưa đăng nhập</span>
           <button onclick="logout()" class="ml-1 text-rose-400 hover:text-rose-300 underline text-[11px]">Thoát</button>
         </div>
-
-        <button id="btn-db-config" onclick="openFirebaseModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition">
-          <i data-lucide="database" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Cấu hình DB</span>
-        </button>
       </div>
     </div>
   </header>
@@ -500,19 +375,23 @@
 
           <div class="pt-2 space-y-2">
             <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Truy cập nhanh (Chế độ Dùng thử / Demo):</p>
-            <button onclick="quickDemoLogin('ADMIN')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs text-left flex items-center justify-between shadow-lg transition">
-              <span>🎙️ MC / Ban Tổ Chức (Điều hành trận đấu)</span>
+            <button onclick="quickDemoLogin('ADMIN')" class="w-full py-2 px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs text-left flex items-center justify-between shadow-lg transition">
+              <span>🎙️ MC / Ban Tổ Chức (Toàn quyền & Xem đáp án)</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <button onclick="quickDemoLogin('PROJECTOR')" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
+            <button onclick="quickDemoLogin('TECH')" class="w-full py-2 px-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
+              <span>🎛️ Kỹ Thuật Viên (Điều khiển tiến trình • Ẩn đáp án)</span>
+              <i data-lucide="sliders" class="w-4 h-4"></i>
+            </button>
+            <button onclick="quickDemoLogin('PROJECTOR')" class="w-full py-2 px-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
               <span>📺 Màn Hình Chiếu LED Sân Khấu (Chỉ hiển thị)</span>
               <i data-lucide="monitor" class="w-4 h-4"></i>
             </button>
-            <button onclick="quickDemoLogin('TEAM_1')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
+            <button onclick="quickDemoLogin('TEAM_1')" class="w-full py-2 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
               <span>🎓 Thí Sinh Đội 01 (Nhập đáp án & Bấm chuông)</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <button onclick="quickDemoLogin('JUDGE')" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
+            <button onclick="quickDemoLogin('JUDGE')" class="w-full py-2 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
               <span>⚖️ Ban Giám Khảo (Chấm từ khóa & Giám sát)</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
@@ -521,7 +400,7 @@
 
         <div class="pt-5 text-[11px] text-slate-400 border-t border-white/10 mt-6 flex items-center justify-between">
           <span>Sở GD&ĐT Tỉnh Lào Cai</span>
-          <span class="text-emerald-400 font-semibold">● Sẵn sàng 10 đội thi</span>
+          <span class="text-emerald-400 font-semibold">● 10 Đội • LED • BTC • KTV</span>
         </div>
       </div>
 
@@ -530,15 +409,16 @@
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Official Competition Portal</span>
           <h2 class="heading-font text-xl md:text-2xl font-extrabold text-white mt-0.5">Đăng Nhập Phòng Thi Chính Thức</h2>
-          <p class="text-xs text-slate-400 mt-1">Mỗi máy tính chọn đúng vai trò được Ban Tổ chức phân công và nhập mã PIN bảo mật.</p>
+          <p class="text-xs text-slate-400 mt-1">Hệ thống kết nối cố định máy chủ cuộc thi. Chọn đúng vai trò của máy tính và nhập mã PIN bảo mật.</p>
         </div>
 
         <div class="space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Chọn Tài Khoản / Vai Trò:</label>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Chọn Tài Khoản / Vai Trò Máy Tính:</label>
             <select id="login-role-select" onchange="onRoleSelectChange()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-amber-400">
-              <optgroup label="BAN TỔ CHỨC & SÂN KHẤU">
-                <option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option>
+              <optgroup label="BAN TỔ CHỨC, KỸ THUẬT & SÂN KHẤU">
+                <option value="ADMIN">Ban Tổ Chức / MC Điều Hành (Xem đáp án & Đổi PIN)</option>
+                <option value="TECH">Kỹ Thuật Viên (Điều khiển tiến trình • Không hiện đáp án)</option>
                 <option value="PROJECTOR">Màn Hình Chiếu Hội Trường (Projector / LED)</option>
                 <option value="JUDGE">Ban Giám Khảo (Chấm Từ Khóa)</option>
               </optgroup>
@@ -566,8 +446,8 @@
             <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Mật Khẩu Phân Quyền (PIN):</label>
             <input type="password" id="login-password-input" placeholder="Nhập mã PIN..." onkeydown="if(event.key==='Enter') handleLogin()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-3 text-sm font-mono text-amber-300 focus:outline-none focus:border-amber-400">
             <div class="mt-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400 space-y-1">
-              <p>• MC / Admin: <code class="text-amber-300 font-bold">btc2026</code> &nbsp;|&nbsp; Màn hình LED: <code class="text-sky-300 font-bold">led2026</code> &nbsp;|&nbsp; Giám khảo: <code class="text-indigo-300 font-bold">bgk2026</code></p>
-              <p>• Đội 01 → Đội 10: <code class="text-emerald-300 font-bold">doi01</code>, <code class="text-emerald-300 font-bold">doi02</code> ... đến <code class="text-emerald-300 font-bold">doi10</code></p>
+              <p>• MC / Admin: <code class="text-amber-300 font-bold">btc2026</code> (Có thể đổi PIN bên trong) &nbsp;|&nbsp; Kỹ thuật viên: <code class="text-cyan-300 font-bold">ktv2026</code></p>
+              <p>• Màn hình LED: <code class="text-sky-300 font-bold">led2026</code> &nbsp;|&nbsp; Giám khảo: <code class="text-indigo-300 font-bold">bgk2026</code> &nbsp;|&nbsp; Đội 01→10: <code class="text-emerald-300 font-bold">doi01</code>...<code class="text-emerald-300 font-bold">doi10</code></p>
             </div>
           </div>
 
@@ -611,11 +491,11 @@
       </div>
     </div>
 
-    <!-- BẢNG ĐIỀU KHIỂN DÀNH RIÊNG CHO ADMIN / MC -->
+    <!-- BẢNG ĐIỀU KHIỂN DÀNH CHO ADMIN / MC VÀ KỸ THUẬT VIÊN (TECH) -->
     <div id="admin-control-panel" class="hidden glass-card border-2 border-amber-500/50 rounded-2xl p-4 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase flex items-center gap-1">
+          <span id="control-panel-badge" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase flex items-center gap-1">
             <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Bàn Điều Khiển MC
           </span>
           <select id="admin-demo-preset" onchange="adminLoadDemoPreset()" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs font-bold text-amber-300">
@@ -623,17 +503,25 @@
             <option value="THCS">Cấp THCS (20s - Đề mẫu: MARKET)</option>
             <option value="TH">Cấp Tiểu học (30s - Đề mẫu: WINTER)</option>
           </select>
+          <span id="tech-privacy-tag" class="hidden px-2.5 py-1 rounded-lg bg-cyan-950/90 border border-cyan-500/50 text-cyan-300 text-[11px] font-bold">
+            🔒 Chế độ KTV: Đã ẩn toàn bộ đáp án & từ khóa
+          </span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="exportQuestionsJSON()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold flex items-center gap-1.5">
+          <!-- Nút Đổi Mật Khẩu chỉ hiện cho MC / Ban Tổ Chức (ADMIN) -->
+          <button id="btn-change-admin-pin" onclick="openChangePinModal()" class="hidden px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-300 text-xs font-black flex items-center gap-1.5 transition">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Đổi Mật Khẩu BTC
+          </button>
+
+          <button id="btn-export-json" onclick="exportQuestionsJSON()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold flex items-center gap-1.5">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất Đề JSON
           </button>
           <label class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nạp Đề JSON
             <input type="file" accept=".json" onchange="importQuestionsJSON(event)" class="hidden">
           </label>
-          <button onclick="openMatchSetupModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-black flex items-center gap-1.5 shadow-md">
+          <button id="btn-match-setup" onclick="openMatchSetupModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-black flex items-center gap-1.5 shadow-md">
             <i data-lucide="settings" class="w-3.5 h-3.5"></i> Nạp Đề & Đội Chơi
           </button>
           <button onclick="adminSimulateBots()" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-1.5">
@@ -703,7 +591,7 @@
     <!-- KHU VỰC HIỂN THỊ CHÍNH (LƯỚI Ô CHỮ + BẢNG ĐIỂM) -->
     <div id="arena-main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- CỘT TRÁI (8 CỘT): LƯỚI Ô CHỮ HÀNG DỌC + CÂU HỎI (HỖ TRỢ ĐỔI VỊ TRÍ LINH HOẠT) -->
+      <!-- CỘT TRÁI (8 CỘT): LƯỚI Ô CHỮ HÀNG DỌC + CÂU HỎI -->
       <div id="led-left-column" class="lg:col-span-8 flex flex-col gap-5">
 
         <!-- KHUNG LƯỚI Ô CHỮ GAMESHOW -->
@@ -724,21 +612,17 @@
             </div>
           </div>
 
-          <!-- Gợi ý ẩn giữ tương thích DOM -->
           <div id="led-subblock-kw-clue" class="hidden">
             <span id="keyword-hint-text">...</span>
           </div>
 
-          <!-- Khu vực thân lưới ô chữ -->
           <div id="led-subblock-grid-body" class="space-y-4 order-3">
-
-
             <!-- LƯỚI Ô CHỮ CĂN THẲNG CỘT TỪ KHÓA HÀNG DỌC -->
             <div id="led-grid-scroll-wrap" class="overflow-x-auto py-4 px-2 led-surface-box rounded-2xl border flex justify-center shadow-inner">
               <div id="vertical-crossword-grid" class="inline-flex flex-col gap-2"></div>
             </div>
 
-            <!-- Đáp án bí mật chỉ hiện cho MC và Ban Giám Khảo -->
+            <!-- Đáp án bí mật CHỈ hiện cho MC (ADMIN) và Ban Giám Khảo (JUDGE) - KTV (TECH) KHÔNG THẤY -->
             <div id="secret-answer-box" class="hidden p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
               <span>🔐 <strong>Đáp án bảo mật (Chỉ MC & BGK thấy):</strong> Từ khóa = <code id="secret-kw-display" class="font-black text-rose-400 text-sm">LAOCAI</code></span>
               <span id="secret-row-ans-display" class="text-amber-300 font-bold"></span>
@@ -763,7 +647,6 @@
               </div>
             </div>
 
-            <!-- Nút bấm giành quyền trả lời hàng dọc (Chỉ hiện trên màn hình Đội thi) -->
             <button onclick="pressKeywordBuzzer()" id="btn-keyword-buzzer" class="hidden buzzer-btn px-5 py-3 rounded-xl text-white font-black text-xs sm:text-sm tracking-wider uppercase shrink-0 self-end sm:self-center">
               🔔 GIÀNH QUYỀN TRẢ LỜI HÀNG DỌC
             </button>
@@ -794,7 +677,7 @@
             </div>
           </div>
 
-          <!-- 3. Ô NHẬP ĐÁP ÁN HÀNG NGANG DÀNH CHO ĐỘI THI (NẰM DƯỚI CÙNG) -->
+          <!-- 3. Ô NHẬP ĐÁP ÁN HÀNG NGANG DÀNH CHO ĐỘI THI -->
           <div id="team-interaction-box" class="hidden pt-2 border-t border-white/10 space-y-2">
             <div class="flex flex-col sm:flex-row gap-2.5">
               <input type="text" id="team-answer-input" placeholder="Nhập đáp án hàng ngang tại đây..." autocomplete="off" spellcheck="false"
@@ -808,9 +691,9 @@
             <p id="team-submission-feedback" class="text-xs text-emerald-300 font-semibold"></p>
           </div>
 
-          <!-- BẢNG TỔNG HỢP CÂU TRẢ LỜI CỦA 10 ĐỘI (CHO MC / GIÁM KHẢO XEM) -->
+          <!-- BẢNG TỔNG HỢP CÂU TRẢ LỜI CỦA 10 ĐỘI (MC/BGK xem nội dung; KTV chỉ xem trạng thái đã nộp/chưa nộp) -->
           <div id="admin-answers-inspector" class="hidden pt-3 border-t border-slate-800 space-y-2">
-            <h4 class="text-xs font-extrabold uppercase text-amber-400">Đáp án các đội đã gửi cho hàng ngang hiện tại:</h4>
+            <h4 id="inspector-title" class="text-xs font-extrabold uppercase text-amber-400">Đáp án các đội đã gửi cho hàng ngang hiện tại:</h4>
             <div id="admin-answers-list" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs"></div>
           </div>
         </div>
@@ -826,35 +709,39 @@
         </div>
 
         <div id="scoreboard-list" class="space-y-2"></div>
-
-
       </div>
     </div>
   </main>
 
-  <!-- MODAL CẤU HÌNH FIREBASE -->
-  <div id="firebase-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+  <!-- MODAL ĐỔI MẬT KHẨU (PIN) DÀNH RIÊNG CHO TÀI KHOẢN MC / BAN TỔ CHỨC -->
+  <div id="change-pin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="font-extrabold text-base text-white flex items-center gap-2">
-          <i data-lucide="cloud" class="w-5 h-5 text-amber-400"></i> Kết Nối Firebase Realtime Database
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i> Đổi Mật Khẩu Tài Khoản BTC / MC
         </h3>
-        <button onclick="closeFirebaseModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeChangePinModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Hệ thống đã được gắn sẵn đường dẫn dự án Firebase khu vực Châu Á của bạn. Nếu cần đổi sang dự án khác, hãy dán URL vào ô bên dưới:
+        Cập nhật mã PIN mới cho tài khoản <strong>Ban Tổ Chức / MC</strong>. Mật khẩu mới sẽ được đồng bộ ngay lập tức qua Firebase để bảo mật quyền điều hành chính thức.
       </p>
-      <div>
-        <label class="block text-xs font-bold text-slate-300 mb-1">Firebase Database URL:</label>
-        <input type="text" id="input-firebase-url"
-          class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs font-mono text-emerald-300 focus:outline-none focus:border-amber-400">
-      </div>
-      <div class="flex justify-between items-center pt-2">
-        <button onclick="resetDefaultFirebaseUrl()" class="text-xs text-amber-400 hover:underline">Khôi phục URL mặc định của dự án</button>
-        <div class="flex gap-2">
-          <button onclick="closeFirebaseModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Đóng</button>
-          <button onclick="saveFirebaseConfig()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black">Lưu & Kết Nối</button>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Mật khẩu hiện tại:</label>
+          <input type="password" id="pin-old-input" placeholder="Nhập mật khẩu đang dùng..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-amber-400">
         </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Mật khẩu mới (tối thiểu 4 ký tự):</label>
+          <input type="password" id="pin-new-input" placeholder="Nhập mật khẩu mới..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-mono text-emerald-300 focus:outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Xác nhận lại mật khẩu mới:</label>
+          <input type="password" id="pin-confirm-input" placeholder="Nhập lại mật khẩu mới..." onkeydown="if(event.key==='Enter') saveNewAdminPin()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-mono text-emerald-300 focus:outline-none focus:border-amber-400">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button onclick="closeChangePinModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Hủy</button>
+        <button onclick="saveNewAdminPin()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-lg">LƯU MẬT KHẨU MỚI</button>
       </div>
     </div>
   </div>
@@ -914,7 +801,7 @@
               Điền tự động vào 10 ô bên dưới
             </button>
           </div>
-          <textarea id="bulk-teams-textarea" rows="3" placeholder="Ví dụ:&#10;Đội 01 - THPT Chuyên Lào Cai&#10;Đội 02 - THPT Số 1 TP Lào Cai&#10;..." class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-400"></textarea>
+          <textarea id="bulk-teams-textarea" rows="3" placeholder="Ví dụ:&#10;Đội 01 - Trường THPT Chuyên Lào Cai&#10;Đội 02 - Trường THPT Lào Cai&#10;..." class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-400"></textarea>
         </div>
 
         <div id="edit-teams-fields" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[38vh] overflow-y-auto pr-1"></div>
@@ -946,7 +833,7 @@
         <button onclick="closeLedThemeModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- 1. Bộ màu mẫu (Presets) chọn nhanh 1 chạm -->
+      <!-- 1. Bộ màu mẫu -->
       <div class="space-y-2">
         <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider">1. Chọn Nhanh Bảng Màu Mẫu (1 Chạm):</label>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1110,12 +997,15 @@
   </div>
 
   <script>
-    // ==================== CẤU HÌNH MẶC ĐỊNH FIREBASE CỦA DỰ ÁN (SINGAPORE) ====================
-    const DEFAULT_FIREBASE_URL = 'https://hsgenglish-a2c68-default-rtdb.asia-southeast1.firebasedatabase.app';
+    // ==================== CỐ ĐỊNH ĐƯỜNG DẪN FIREBASE CHO TOÀN BỘ HỆ THỐNG (10 ĐỘI + LED + BTC + KTV) ====================
+    const FIXED_FIREBASE_URL = 'https://hsgenglish-a2c68-default-rtdb.asia-southeast1.firebasedatabase.app';
     const DB_ROOT_PATH = 'obstacle_laocai_2026_v1';
+    const AUTH_PINS_PATH = 'obstacle_laocai_2026_auth_pins';
 
-    const ROLE_PINS = {
-      ADMIN: 'btc2026',
+    // Mã PIN mặc định (ADMIN có thể đổi mật khẩu trực tiếp trong ứng dụng và đồng bộ lên Firebase)
+    let ROLE_PINS = {
+      ADMIN: localStorage.getItem('lc_admin_pin_v1') || 'btc2026',
+      TECH: 'ktv2026',
       PROJECTOR: 'led2026',
       JUDGE: 'bgk2026',
       TEAM_1: 'doi01', TEAM_2: 'doi02', TEAM_3: 'doi03', TEAM_4: 'doi04', TEAM_5: 'doi05',
@@ -1173,42 +1063,43 @@
       }
     };
 
+    // Danh sách & Thứ tự thi chính thức theo file Excel "KQ Bắt thăm HS LC gioi TA 26-27"
     const FINAL_TEAMS_DATA = {
       TH: [
-        'Đội 01 - TH Nguyễn Trãi (Phường Yên Bái)',
-        'Đội 02 - TH Bắc Cường (Phường Cam Đường)',
-        'Đội 03 - TH Yên Bình (Xã Yên Bình)',
-        'Đội 04 - TH&THCS Yên Thịnh (Phường Văn Phú)',
-        'Đội 05 - TH Phố Lu (Xã Bảo Thắng)',
-        'Đội 06 - TH Nam Cường (Phường Cam Đường)',
-        'Đội 07 - TH Kim Đồng (Phường Lào Cai)',
-        'Đội 08 - TH và THCS Bản Vược (Xã Bát Xát)',
-        'Đội 09 - TH Võ Lao (Xã Võ Lao)',
-        'Đội 10 - TH Kim Đồng (Phường Yên Bái)'
+        'Đội 01 - Trường TH Bắc Cường',
+        'Đội 02 - Trường TH&THCS Yên Thịnh',
+        'Đội 03 - Trường TH Nguyễn Trãi',
+        'Đội 04 - Trường TH Nam Cường',
+        'Đội 05 - Trường TH Kim Đồng',
+        'Đội 06 - Trường TH Phố Lu',
+        'Đội 07 - Trường TH Kim Đồng',
+        'Đội 08 - Trường TH Võ Lao',
+        'Đội 09 - Trường TH Yên Bình',
+        'Đội 10 - Trường TH và THCS Bản Vược'
       ],
       THCS: [
-        'Đội 01 - THCS Quang Trung (Phường Yên Bái)',
-        'Đội 02 - PTDTBT TH&THCS Mù Cang Chải (Xã Mù Cang Chải)',
-        'Đội 03 - THCS Lê Hồng Phong (Phường Yên Bái)',
-        'Đội 04 - PTDTNT THCS&THPT Bắc Hà (Bắc Hà)',
-        'Đội 05 - THCS Nghĩa Lộ (Phường Nghĩa Lộ)',
-        'Đội 06 - THCS Phố Lu (Xã Bảo Thắng)',
-        'Đội 07 - PTDTBT TH&THCS Tả Van (Xã Tả Van)',
-        'Đội 08 - THCS Kim Tân (Phường Lào Cai)',
-        'Đội 09 - THCS Lê Quý Đôn (Phường Lào Cai)',
-        'Đội 10 - THCS Mậu A 1 (Xã Mậu A)'
+        'Đội 01 - Trường PTDTNT THCS&THPT Bắc Hà',
+        'Đội 02 - Trường PTDTBT TH&THCS Tả Van',
+        'Đội 03 - Trường THCS Kim Tân',
+        'Đội 04 - Trường THCS Phố Lu',
+        'Đội 05 - Trường THCS Lê Hồng Phong',
+        'Đội 06 - Trường THCS Nghĩa Lộ',
+        'Đội 07 - Trường PTDTBT TH&THCS Mù Cang Chải',
+        'Đội 08 - Trường THCS Quang Trung',
+        'Đội 09 - Trường THCS Mậu A 1',
+        'Đội 10 - Trường THCS Lê Quý Đôn'
       ],
       THPT: [
-        'Đội 01 - THPT Chuyên Nguyễn Tất Thành (Phường Văn Phú)',
-        'Đội 02 - THPT Chuyên Lào Cai (Phường Cam Đường)',
-        'Đội 03 - PTDTNT THCS&THPT Sa Pa (Xã Sa Pa)',
-        'Đội 04 - THPT Lê Hồng Phong (Phường Lào Cai)',
-        'Đội 05 - THPT Cam Đường (Phường Cam Đường)',
-        'Đội 06 - THPT số 1 Sa Pa (Phường Sa Pa)',
-        'Đội 07 - THPT Nghĩa Lộ (Phường Nghĩa Lộ)',
-        'Đội 08 - THPT Thác Bà (Xã Thác Bà)',
-        'Đội 09 - THPT Lào Cai (Phường Lào Cai)',
-        'Đội 10 - THPT Nguyễn Huệ (Phường Yên Bái)'
+        'Đội 01 - Trường THPT Chuyên Lào Cai',
+        'Đội 02 - Trường THPT Lào Cai',
+        'Đội 03 - Trường THPT Cam Đường',
+        'Đội 04 - Trường THPT số 1 Sa Pa',
+        'Đội 05 - Trường THPT Nguyễn Huệ',
+        'Đội 06 - Trường PTDTNT THCS&THPT Sa Pa',
+        'Đội 07 - Trường THPT Lê Hồng Phong',
+        'Đội 08 - Trường THPT Nghĩa Lộ',
+        'Đội 09 - Trường THPT Chuyên Nguyễn Tất Thành',
+        'Đội 10 - Trường THPT Thác Bà'
       ]
     };
 
@@ -1251,6 +1142,16 @@
     let lastTickSec = -1;
     let audioCtx = null;
 
+    // Kiểm tra vai trò có quyền điều khiển tiến trình (MC/BTC hoặc Kỹ thuật viên)
+    function isControllerRole(role = currentUserRole) {
+      return role === 'ADMIN' || role === 'TECH';
+    }
+
+    // Kiểm tra vai trò có quyền nhìn thấy đáp án bí mật (Chỉ MC/BTC và Ban Giám Khảo; KTV bị ẩn)
+    function canSeeSecretAnswers(role = currentUserRole) {
+      return role === 'ADMIN' || role === 'JUDGE';
+    }
+
     function getServerNow() {
       return Date.now() + serverTimeOffset;
     }
@@ -1266,7 +1167,6 @@
       return audioCtx;
     }
 
-    // Mở khóa âm thanh ngay khi người dùng nhấp chuột bất kỳ trên trang (đảm bảo màn LED phát được tiếng)
     document.addEventListener('click', () => { getAudioCtx(); });
 
     // ==================== ÂM THANH GAMESHOW & NHẠC ĐẾM NGƯỢC HỒI HỘP (PRO) ====================
@@ -1288,57 +1188,78 @@
       } catch (e) {}
     }
 
-    // Tiếng nhịp tim trầm sâu (Thump-Thump) tạo áp lực tâm lý kiểu "Ai là triệu phú"
-    function playHeartbeat(delay = 0, intensity = 1) {
+    // Tạo hiệu ứng tiếng trống / snare điện tử sắc nét tạo sự kịch tính gameshow truyền hình
+    function playPercussionHit(delay = 0, vol = 0.18, highpassFreq = 1200) {
       if (!soundEnabled) return;
       try {
         const ctx = getAudioCtx();
         if (!ctx) return;
-        const osc = ctx.createOscillator();
+        const bufferSize = Math.floor(ctx.sampleRate * 0.08);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(highpassFreq, ctx.currentTime + delay);
+
         const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(95 * intensity, ctx.currentTime + delay);
-        osc.frequency.exponentialRampToValueAtTime(36, ctx.currentTime + delay + 0.16);
-        gain.gain.setValueAtTime(0.32, ctx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
-        osc.connect(gain);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.08);
+
+        noise.connect(filter);
+        filter.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + delay);
-        osc.stop(ctx.currentTime + delay + 0.19);
+        noise.start(ctx.currentTime + delay);
       } catch (e) {}
     }
 
-    // Nhạc đếm ngược 3 cấp độ kịch tính tự động theo số giây còn lại
+    // Nhạc đếm ngược 3 cấp độ kịch tính: 5 giây cuối hồi hộp, cao trào gameshow (không dùng nhịp tim)
     function playCountdownTick(sec) {
       if (!soundEnabled) return;
 
       if (sec > 10) {
-        // CẤP 1 (> 10s): Nhịp tim trầm + Bass nền hồi hộp + Tích tắc kim loại
-        playHeartbeat(0, 1.0);
-        playTone(73.42, 'triangle', 0.35, 0, 0.18);     // Bass D2 trầm sâu
-        playTone(880, 'sine', 0.04, 0, 0.08);          // Tick kim loại sắc
-        playTone(110.0, 'sine', 0.22, 0.5, 0.12);      // Nhịp lót nửa giây (A2)
+        // CẤP 1 (> 10s): Nhạc nền gameshow nhịp điệu rõ ràng (Synth bass + Tick đồng hồ)
+        playTone(146.83, 'triangle', 0.25, 0, 0.16);       // D3
+        playTone(220.00, 'sine', 0.18, 0.5, 0.12);        // A3
+        playPercussionHit(0, 0.10, 2200);
+        playTone(987.77, 'sine', 0.04, 0, 0.08);          // Tick kim loại
       } else if (sec > 5) {
-        // CẤP 2 (10s -> 6s): Nhịp tim đập đôi (Thump-Thump) + Bass dồn 2 nhịp/giây
-        playHeartbeat(0, 1.05);
-        playHeartbeat(0.22, 1.15);
-        playTone(82.41, 'sawtooth', 0.22, 0, 0.15);    // Bass E2 căng thẳng
-        playTone(98.00, 'sawtooth', 0.22, 0.5, 0.15);  // Bass G2 nâng tông
-        playTone(1046.5, 'triangle', 0.06, 0, 0.13);   // Tiếng bíp cảnh báo nhẹ
+        // CẤP 2 (10s -> 6s): Tăng tốc tiết tấu 2 nhịp/giây, hợp âm căng thẳng
+        playTone(164.81, 'sawtooth', 0.18, 0, 0.14);      // E3
+        playTone(246.94, 'triangle', 0.18, 0.5, 0.15);    // B3
+        playPercussionHit(0, 0.14, 1800);
+        playPercussionHit(0.5, 0.12, 2000);
+        playTone(1046.50, 'triangle', 0.06, 0, 0.12);     // C6
       } else if (sec >= 1) {
-        // CẤP 3 (5s cuối): Cao trào dồn dập 4 nhịp/giây + Cao độ leo thang liên tục
-        const boost = (6 - sec) * 55;
-        playHeartbeat(0, 1.2);
-        playHeartbeat(0.25, 1.25);
-        playTone(110 + boost * 0.5, 'sawtooth', 0.18, 0, 0.22);
-        playTone(783.99 + boost, 'triangle', 0.11, 0, 0.25);      // Bíp chính
-        playTone(987.77 + boost, 'sine', 0.09, 0.25, 0.20);       // Bíp nhịp 0.25s
-        playTone(1174.66 + boost, 'sine', 0.08, 0.50, 0.22);      // Bíp nhịp 0.50s
-        playTone(1318.51 + boost, 'sine', 0.08, 0.75, 0.20);      // Bíp nhịp 0.75s
+        // CẤP 3 (5 GIÂY CUỐI: 5 -> 4 -> 3 -> 2 -> 1):
+        // Nhạc cao trào dồn dập 4 nốt arpeggio/giây + tiếng trống điện tử + âm synth leo thang từng giây!
+        const step = 6 - sec; // 1 (ở giây 5) -> 5 (ở giây 1)
+        const baseFreq = 440 * Math.pow(1.09, step); // Tăng cao độ dồn dập mỗi giây
+
+        // 1. Nốt synth bass trầm căng thẳng đầu giây + giữa giây
+        playTone(110 * Math.pow(1.06, step), 'sawtooth', 0.22, 0, 0.20);
+        playTone(130.81 * Math.pow(1.06, step), 'sawtooth', 0.22, 0.5, 0.20);
+
+        // 2. Chuỗi 4 nốt arpeggio hồi hộp chạy liên tục trong 1 giây (0s, 0.25s, 0.50s, 0.75s)
+        playTone(baseFreq, 'triangle', 0.14, 0.00, 0.24);
+        playTone(baseFreq * 1.25, 'triangle', 0.13, 0.25, 0.22);
+        playTone(baseFreq * 1.50, 'triangle', 0.13, 0.50, 0.25);
+        playTone(baseFreq * 1.875, 'sawtooth', 0.14, 0.75, 0.23);
+
+        // 3. Tiếng trống snare/hi-hat dồn dập giữ nhịp căng thẳng
+        playPercussionHit(0.00, 0.20, 1400);
+        playPercussionHit(0.25, 0.14, 2400);
+        playPercussionHit(0.50, 0.22, 1400);
+        playPercussionHit(0.75, 0.16, 2400);
       }
     }
 
-    // Tiếng còi trầm báo hết giờ
+    // Tiếng còi & hợp âm kết thúc hết giờ
     function playTimeUpSound() {
       playTone(146.83, 'sawtooth', 0.55, 0, 0.30);
       playTone(110.00, 'sawtooth', 0.75, 0.12, 0.32);
@@ -1361,7 +1282,7 @@
       playTone(1046.50, 'triangle', 0.45, 0.30, 0.32);
     }
 
-    // Tiếng nhạc buồn kịch tính khi đội bấm chuông trả lời SAI từ khóa
+    // Tiếng nhạc kịch tính khi đội bấm chuông trả lời SAI từ khóa
     function playWrongKeywordSound() {
       playTone(196.00, 'sawtooth', 0.30, 0, 0.26);
       playTone(155.56, 'sawtooth', 0.35, 0.22, 0.28);
@@ -1385,7 +1306,6 @@
       return (str || '').replace(/\s+/g, '').toUpperCase();
     }
 
-    // Thang điểm từ khóa: mở 01-02 hàng ngang = 12đ; mở 03-04 hàng ngang = 10đ; mở 05+ hàng ngang = 8đ
     function getKeywordRewardPoints(openedCount) {
       if (openedCount <= 0) return 0;
       if (openedCount <= 2) return 12;
@@ -1394,7 +1314,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      initFirebaseIfConfigured();
+      initFixedFirebase();
       if (window.lucide) lucide.createIcons();
       startClientClockLoop();
     });
@@ -1408,25 +1328,20 @@
       }
     }
 
-    function initFirebaseIfConfigured() {
-      const savedUrl = (localStorage.getItem('lc_firebase_url_custom') || '').trim();
-      const fbUrl = savedUrl || DEFAULT_FIREBASE_URL;
-      document.getElementById('input-firebase-url').value = fbUrl;
+    function initFixedFirebase() {
       const dot = document.getElementById('sync-dot');
       const text = document.getElementById('sync-text');
 
       try {
         if (!firebase.apps.length) {
-          firebase.initializeApp({ databaseURL: fbUrl });
+          firebase.initializeApp({ databaseURL: FIXED_FIREBASE_URL });
         }
         fbDb = firebase.database();
 
-        // Đồng bộ độ lệch thời gian chuẩn xác giữa máy MC, Màn hình LED và 10 Đội thi
         fbDb.ref('.info/serverTimeOffset').on('value', (snap) => {
           serverTimeOffset = snap.val() || 0;
         });
 
-        // Kiểm tra kết nối thực tế tới Firebase
         fbDb.ref('.info/connected').on('value', (snap) => {
           if (snap.val() === true) {
             dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400';
@@ -1437,6 +1352,16 @@
           }
         });
 
+        // Đồng bộ mật khẩu PIN động (khi BTC đổi mật khẩu mới)
+        fbDb.ref(AUTH_PINS_PATH).on('value', (snap) => {
+          const pinsData = snap.val();
+          if (pinsData && pinsData.ADMIN) {
+            ROLE_PINS.ADMIN = pinsData.ADMIN;
+            localStorage.setItem('lc_admin_pin_v1', pinsData.ADMIN);
+          }
+        });
+
+        // Đồng bộ trạng thái phòng thi
         fbDb.ref(DB_ROOT_PATH).on('value', (snapshot) => {
           const val = snapshot.val();
           if (val) {
@@ -1453,7 +1378,7 @@
           }
         }, (err) => {
           dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
-          text.innerText = 'Lỗi quyền truy cập DB (Kiểm tra Rules)';
+          text.innerText = 'Lỗi quyền truy cập DB';
         });
       } catch (err) {
         fbDb = null;
@@ -1489,6 +1414,7 @@
           }
         }
       }
+      document.getElementById('login-password-input').value = '';
       enterArenaAs(role);
     }
 
@@ -1497,12 +1423,19 @@
       document.getElementById('login-screen').classList.add('hidden');
       const arena = document.getElementById('arena-screen');
       arena.classList.remove('hidden');
+
       const isTeam = role.startsWith('TEAM_');
+      const isCtrl = isControllerRole(role);
+      const isAdminOnly = (role === 'ADMIN');
+      const isTechOnly = (role === 'TECH');
+      const canSeeSecrets = canSeeSecretAnswers(role);
+
       document.body.classList.toggle('team-mode', isTeam);
       arena.classList.toggle('projector-mode', role === 'PROJECTOR');
       if (role === 'PROJECTOR' && !currentLedTheme.stageRatio) {
         currentLedTheme.stageRatio = '16:9';
       }
+
       const buzzBtnTop = document.getElementById('btn-keyword-buzzer');
       if (buzzBtnTop) buzzBtnTop.classList.toggle('hidden', !isTeam);
       applyLedLayoutPositions(currentLedTheme);
@@ -1512,16 +1445,36 @@
 
       const roleNames = {
         ADMIN: 'MC / Ban Tổ Chức',
+        TECH: 'Kỹ Thuật Viên (Điều hành)',
         PROJECTOR: 'Màn Hình Chiếu LED',
         JUDGE: 'Ban Giám Khảo'
       };
       const label = roleNames[role] || matchState.teams[role]?.name || role;
       document.getElementById('current-role-label').innerText = label;
 
-      document.getElementById('admin-control-panel').classList.toggle('hidden', role !== 'ADMIN');
+      // Hiện Bàn điều khiển cho cả ADMIN và TECH
+      document.getElementById('admin-control-panel').classList.toggle('hidden', !isCtrl);
+
+      // Tùy biến giao diện riêng biệt giữa ADMIN và TECH
+      const panelBadge = document.getElementById('control-panel-badge');
+      if (panelBadge) {
+        panelBadge.innerHTML = isTechOnly
+          ? '<i data-lucide="cpu" class="w-3.5 h-3.5"></i> Bàn Điều Khiển Kỹ Thuật Viên'
+          : '<i data-lucide="sliders" class="w-3.5 h-3.5"></i> Bàn Điều Khiển MC / BTC';
+        panelBadge.className = isTechOnly
+          ? 'px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs uppercase flex items-center gap-1'
+          : 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase flex items-center gap-1';
+      }
+
+      // Chỉ ADMIN (MC/BTC) mới có nút Đổi mật khẩu, Xuất đề JSON và Nạp/sửa đề chi tiết (vì chứa đáp án)
+      document.getElementById('btn-change-admin-pin').classList.toggle('hidden', !isAdminOnly);
+      document.getElementById('btn-export-json').classList.toggle('hidden', !isAdminOnly);
+      document.getElementById('btn-match-setup').classList.toggle('hidden', !isAdminOnly);
+      document.getElementById('tech-privacy-tag').classList.toggle('hidden', !isTechOnly);
+
       const ledBtn = document.getElementById('btn-led-theme');
       const quickLayoutBar = document.getElementById('led-quick-layout-bar');
-      const showLedBtn = (role === 'PROJECTOR' || role === 'ADMIN');
+      const showLedBtn = (role === 'PROJECTOR' || isCtrl);
       if (ledBtn) {
         ledBtn.classList.toggle('hidden', !showLedBtn);
         ledBtn.classList.toggle('flex', showLedBtn);
@@ -1529,9 +1482,12 @@
       if (quickLayoutBar) {
         quickLayoutBar.classList.toggle('hidden', !showLedBtn);
       }
-      document.getElementById('team-interaction-box').classList.toggle('hidden', !role.startsWith('TEAM_'));
-      document.getElementById('admin-answers-inspector').classList.toggle('hidden', role !== 'ADMIN' && role !== 'JUDGE');
-      document.getElementById('secret-answer-box').classList.toggle('hidden', role !== 'ADMIN' && role !== 'JUDGE');
+
+      document.getElementById('team-interaction-box').classList.toggle('hidden', !isTeam);
+      document.getElementById('admin-answers-inspector').classList.toggle('hidden', !canSeeSecrets && !isTechOnly);
+
+      // Hộp đáp án bảo mật CHỈ hiện cho ADMIN và JUDGE (tuyệt đối ẩn với TECH)
+      document.getElementById('secret-answer-box').classList.toggle('hidden', !canSeeSecrets);
 
       renderAllUI();
       updateCountdownUI();
@@ -1545,9 +1501,51 @@
       document.getElementById('user-role-badge').classList.add('hidden');
     }
 
-    // ==================== ĐIỀU HÀNH TUẦN TỰ TỪ HÀNG 01 ĐẾN 06 (CHUẨN QĐ 1226) ====================
-    function adminStartNextSequentialRow() {
+    // ==================== ĐỔI MẬT KHẨU TÀI KHOẢN MC / BAN TỔ CHỨC ====================
+    function openChangePinModal() {
       if (currentUserRole !== 'ADMIN') return;
+      document.getElementById('pin-old-input').value = '';
+      document.getElementById('pin-new-input').value = '';
+      document.getElementById('pin-confirm-input').value = '';
+      document.getElementById('change-pin-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeChangePinModal() {
+      document.getElementById('change-pin-modal').classList.add('hidden');
+    }
+
+    function saveNewAdminPin() {
+      if (currentUserRole !== 'ADMIN') return;
+      const oldPin = document.getElementById('pin-old-input').value.trim();
+      const newPin = document.getElementById('pin-new-input').value.trim();
+      const confirmPin = document.getElementById('pin-confirm-input').value.trim();
+
+      if (oldPin !== ROLE_PINS.ADMIN) {
+        alert('Mật khẩu hiện tại không chính xác!');
+        return;
+      }
+      if (newPin.length < 4) {
+        alert('Mật khẩu mới phải có ít nhất 4 ký tự!');
+        return;
+      }
+      if (newPin !== confirmPin) {
+        alert('Mật khẩu xác nhận không khớp!');
+        return;
+      }
+
+      ROLE_PINS.ADMIN = newPin;
+      localStorage.setItem('lc_admin_pin_v1', newPin);
+      if (fbDb) {
+        fbDb.ref(AUTH_PINS_PATH).update({ ADMIN: newPin, updatedAt: getServerNow() });
+      }
+      closeChangePinModal();
+      alert('Đã đổi mật khẩu tài khoản MC / Ban Tổ Chức thành công! Mật khẩu mới đã được đồng bộ lên hệ thống.');
+    }
+
+    // ==================== ĐIỀU HÀNH TUẦN TỰ TỪ HÀNG 01 ĐẾN 06 (ADMIN & TECH) ====================
+    function adminStartNextSequentialRow() {
+      if (!isControllerRole()) return;
       if (matchState.rowStatus === 'ANSWERING') {
         alert('Hàng ngang hiện tại đang trong thời gian đếm ngược!');
         return;
@@ -1562,7 +1560,7 @@
     }
 
     function adminForceSelectRow(rowIdx) {
-      if (currentUserRole !== 'ADMIN') return;
+      if (!isControllerRole()) return;
       if (matchState.rows[rowIdx]?.revealed) {
         alert('Hàng ngang này đã được lật mở trước đó!');
         return;
@@ -1679,6 +1677,7 @@
       const openedCount = matchState.rows.filter(r => r.revealed).length;
       const kwSolved = Boolean(matchState.keyword.solvedBy);
       const kwPts = getKeywordRewardPoints(openedCount);
+      const showSecrets = canSeeSecretAnswers();
 
       const rawKw = (matchState.keyword.word || '').trim();
       const kwWordCount = rawKw ? rawKw.split(/\s+/).length : 0;
@@ -1694,6 +1693,7 @@
       document.getElementById('current-kw-points').innerText = openedCount === 0
         ? 'Mở sau Hàng 01 (12 điểm)'
         : `${kwPts} điểm`;
+
       const kwBadgeEl = document.getElementById('keyword-solved-badge');
       kwBadgeEl.classList.toggle('hidden', !kwSolved);
       if (kwSolved) {
@@ -1701,12 +1701,14 @@
           ? '★ KEYWORD REVEALED BY MC'
           : `★ SOLVED BY ${matchState.teams[matchState.keyword.solvedBy]?.name || matchState.keyword.solvedBy}`;
       }
-      document.getElementById('secret-kw-display').innerText = kwClean;
+
+      // Chỉ điền từ khóa bí mật vào DOM nếu vai trò được phép (ADMIN / JUDGE)
+      document.getElementById('secret-kw-display').innerText = showSecrets ? kwClean : '******';
 
       renderVerticalCrosswordGrid();
       updateCountdownUI();
 
-      if (currentUserRole === 'ADMIN') {
+      if (isControllerRole()) {
         const nextIdx = matchState.rows.findIndex(r => !r.revealed);
         const btnNext = document.getElementById('btn-start-next-row');
         const btnReveal = document.getElementById('btn-reveal-row');
@@ -1746,11 +1748,15 @@
         const curRow = matchState.rows[activeIdx];
         document.getElementById('active-row-label').innerText = `ROW 0${activeIdx + 1} • HÀNG NGANG 0${activeIdx + 1}`;
         document.getElementById('active-question-text').innerText = curRow.question;
-        document.getElementById('secret-row-ans-display').innerText = `Đáp án hàng ${activeIdx + 1}: ${normalizeSpell(curRow.answer)}`;
+
+        // KTV không nhìn thấy đáp án hàng ngang trước khi lật
+        document.getElementById('secret-row-ans-display').innerText = showSecrets
+          ? `Đáp án hàng ${activeIdx + 1}: ${normalizeSpell(curRow.answer)}`
+          : '';
 
         const statusMap = {
           ANSWERING: `Đang tính giờ (${matchState.level === 'TH' ? '30s' : '20s'}) — Các đội nhập đáp án!`,
-          LOCKED: 'Hết giờ! Hệ thống đã khóa ô nhập đáp án. Chờ MC lật ô chữ.',
+          LOCKED: 'Hết giờ! Hệ thống đã khóa ô nhập đáp án. Chờ lật ô chữ.',
           REVEALED: `Đã lật mở! Đáp án chính xác: ${normalizeSpell(curRow.answer)}`
         };
         document.getElementById('active-row-status').innerText = statusMap[matchState.rowStatus] || '';
@@ -1804,20 +1810,36 @@
         document.getElementById('buzzer-winner-text').innerText = `${bTeamName.toUpperCase()} ĐÃ BẤM CHUÔNG GIÀNH QUYỀN TRẢ LỜI TỪ KHÓA!`;
         document.getElementById('buzzer-meta-text').innerText = `Thời điểm bấm: Sau khi mở ${matchState.buzzer.openedCountAtBuzz} hàng ngang (Mức thưởng: ${pts} điểm) • Trả lời bằng lời nói!`;
         document.getElementById('judge-award-pts').innerText = pts;
-        document.getElementById('judge-keyword-actions').classList.toggle('hidden', currentUserRole !== 'ADMIN' && currentUserRole !== 'JUDGE');
+        // Nút chấm Đúng/Sai từ khóa chỉ dành cho ADMIN (MC/BTC) hoặc JUDGE (BGK), KTV không chấm điểm
+        document.getElementById('judge-keyword-actions').classList.toggle('hidden', !showSecrets);
       } else {
         buzzBanner.classList.add('hidden');
       }
 
-      if (currentUserRole === 'ADMIN' || currentUserRole === 'JUDGE') {
+      // Bảng giám sát 10 đội: MC/BGK thấy nội dung câu trả lời; KTV chỉ thấy trạng thái Đã gửi / Chưa gửi
+      if (showSecrets || currentUserRole === 'TECH') {
+        const inspectorTitle = document.getElementById('inspector-title');
+        if (inspectorTitle) {
+          inspectorTitle.innerText = showSecrets
+            ? 'Đáp án các đội đã gửi cho hàng ngang hiện tại:'
+            : 'Trạng thái nộp bài của 10 đội (Kỹ thuật viên):';
+        }
         const ansList = document.getElementById('admin-answers-list');
         ansList.innerHTML = '';
         Object.keys(matchState.teams).forEach(tKey => {
           const t = matchState.teams[tKey];
+          const hasAns = Boolean((t.currentAns || '').trim());
+          const displayAns = showSecrets
+            ? (t.currentAns || '—')
+            : (hasAns ? '✓ Đã gửi bài' : '— Chưa gửi');
+          const ansColor = showSecrets
+            ? 'text-amber-300'
+            : (hasAns ? 'text-emerald-400' : 'text-slate-500');
+
           ansList.innerHTML += `
             <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
               <span class="text-slate-400 block truncate">${t.name}</span>
-              <strong class="mono text-amber-300">${t.currentAns || '—'}</strong>
+              <strong class="mono ${ansColor}">${displayAns}</strong>
               ${t.kwLocked ? '<span class="block text-[10px] text-rose-400">Hết quyền từ khóa</span>' : ''}
             </div>
           `;
@@ -1830,17 +1852,16 @@
       const isRowActive = matchState.activeRowIndex >= 0 && matchState.rows[matchState.activeRowIndex];
       const currentRowObj = isRowActive ? matchState.rows[matchState.activeRowIndex] : null;
       const targetRowAns = currentRowObj ? normalizeSpell(currentRowObj.answer) : '';
-      const isSpectatorOrAdmin = !currentUserRole.startsWith('TEAM_');
 
       sortedTeams.forEach(([tKey, tData], rank) => {
         const isMe = tKey === currentUserRole;
         const rawAns = (tData.currentAns || '').trim();
         const cleanTeamAns = normalizeSpell(rawAns);
 
-        // Hiển thị đáp án ngang tên đội trong khung Leaderboard bên phải
         let ansPillHtml = '';
-        if (isRowActive && (isSpectatorOrAdmin || isMe || matchState.rowStatus === 'REVEALED')) {
+        if (isRowActive) {
           if (matchState.rowStatus === 'REVEALED') {
+            // Khi đã lật ô chữ, mọi màn hình đều thấy đáp án đối chiếu
             if (cleanTeamAns) {
               const isRight = cleanTeamAns === targetRowAns;
               ansPillHtml = isRight
@@ -1850,9 +1871,13 @@
               ansPillHtml = `<span class="px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-500 text-[10px] font-semibold shrink-0">—</span>`;
             }
           } else {
-            // Đang trong thời gian giải hàng ngang (ANSWERING / LOCKED)
+            // Trong lúc đang thi: MC/BGK/LED thấy chữ đáp án; KTV chỉ thấy trạng thái Đã gửi
             if (cleanTeamAns) {
-              ansPillHtml = `<span class="mono px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/70 text-amber-200 font-black text-[11px] uppercase tracking-wide shrink-0 shadow-sm">${cleanTeamAns}</span>`;
+              if (currentUserRole === 'TECH') {
+                ansPillHtml = `<span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 font-bold text-[10px] shrink-0">✓ Đã nộp</span>`;
+              } else if (showSecrets || currentUserRole === 'PROJECTOR' || isMe) {
+                ansPillHtml = `<span class="mono px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/70 text-amber-200 font-black text-[11px] uppercase tracking-wide shrink-0 shadow-sm">${cleanTeamAns}</span>`;
+              }
             } else if (matchState.rowStatus === 'ANSWERING') {
               ansPillHtml = `<span class="px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-slate-400 text-[10px] font-medium shrink-0 animate-pulse">Đang nhập...</span>`;
             }
@@ -1896,12 +1921,12 @@
 
           if (lastTickSec !== 0) {
             lastTickSec = 0;
-            if (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN') {
+            if (currentUserRole === 'PROJECTOR' || isControllerRole()) {
               playTimeUpSound();
             }
           }
 
-          if (currentUserRole === 'ADMIN') {
+          if (isControllerRole()) {
             const nextState = JSON.parse(JSON.stringify(matchState));
             nextState.rowStatus = 'LOCKED';
             pushStateUpdate(nextState);
@@ -1915,10 +1940,9 @@
           const sec = Math.ceil(remainMs / 1000);
           cdEl.innerText = String(sec).padStart(2, '0');
 
-          // Phát nhạc chạy giây kịch tính mỗi khi nhảy sang giây mới (ưu tiên phát trên Màn hình LED & máy MC)
           if (sec !== lastTickSec) {
             lastTickSec = sec;
-            if (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN') {
+            if (currentUserRole === 'PROJECTOR' || isControllerRole()) {
               playCountdownTick(sec);
             }
           }
@@ -1991,12 +2015,12 @@
     }
 
     function judgeKeywordResult(isCorrect) {
+      if (!canSeeSecretAnswers()) return;
       if (!matchState.buzzer || !matchState.buzzer.activeTeam) return;
       const nextState = JSON.parse(JSON.stringify(matchState));
       const teamId = nextState.buzzer.activeTeam;
       const pts = getKeywordRewardPoints(nextState.buzzer.openedCountAtBuzz);
 
-      // Mỗi đội chỉ được giải từ khóa 01 lần duy nhất
       nextState.teams[teamId].kwLocked = true;
 
       if (isCorrect) {
@@ -2011,7 +2035,7 @@
     }
 
     function adminRevealKeywordOfficial() {
-      if (currentUserRole !== 'ADMIN') return;
+      if (!isControllerRole()) return;
       if (matchState.keyword.solvedBy) return;
       if (!confirm('Công bố Từ khóa hàng dọc trên màn hình chiếu LED?')) return;
       const nextState = JSON.parse(JSON.stringify(matchState));
@@ -2022,11 +2046,13 @@
     }
 
     function adminLoadDemoPreset() {
+      if (!isControllerRole()) return;
       const presetKey = document.getElementById('admin-demo-preset').value;
       pushStateUpdate(createInitialState(presetKey));
     }
 
     function adminSimulateBots() {
+      if (!isControllerRole()) return;
       const idx = matchState.activeRowIndex;
       if (idx < 0) {
         alert('Vui lòng mở 1 hàng ngang trước rồi mới giả lập đáp án các đội!');
@@ -2044,6 +2070,7 @@
     }
 
     function adminRevealCurrentRow() {
+      if (!isControllerRole()) return;
       const idx = matchState.activeRowIndex;
       if (idx < 0) {
         alert('Chưa có hàng ngang nào đang mở!');
@@ -2068,6 +2095,7 @@
     }
 
     function adminResetAllMatch() {
+      if (!isControllerRole()) return;
       if (!confirm('Bạn có chắc chắn muốn đặt lại toàn bộ điểm số và ô chữ về ban đầu?')) return;
       const presetKey = document.getElementById('admin-demo-preset')?.value || 'THPT';
       pushStateUpdate(createInitialState(presetKey));
@@ -2075,6 +2103,7 @@
 
     // ==================== XUẤT / NHẬP ĐỀ THI JSON ====================
     function exportQuestionsJSON() {
+      if (currentUserRole !== 'ADMIN') return;
       const data = {
         level: matchState.level,
         keyword: { word: matchState.keyword.word, hint: matchState.keyword.hint },
@@ -2095,6 +2124,7 @@
     }
 
     function importQuestionsJSON(event) {
+      if (!isControllerRole()) return;
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2123,23 +2153,7 @@
       reader.readAsText(file);
     }
 
-    // ==================== CẤU HÌNH FIREBASE MODAL ====================
-    function openFirebaseModal() { document.getElementById('firebase-modal').classList.remove('hidden'); }
-    function closeFirebaseModal() { document.getElementById('firebase-modal').classList.add('hidden'); }
-    function saveFirebaseConfig() {
-      const val = document.getElementById('input-firebase-url').value.trim();
-      if (val) localStorage.setItem('lc_firebase_url_custom', val);
-      initFirebaseIfConfigured();
-      closeFirebaseModal();
-    }
-    function resetDefaultFirebaseUrl() {
-      localStorage.removeItem('lc_firebase_url_custom');
-      document.getElementById('input-firebase-url').value = DEFAULT_FIREBASE_URL;
-      initFirebaseIfConfigured();
-      closeFirebaseModal();
-    }
-
-    // ==================== THIẾT LẬP ĐẦU TRẬN: NẠP ĐỀ & NẠP ĐỘI CHƠI ====================
+    // ==================== THIẾT LẬP ĐẦU TRẬN: NẠP ĐỀ & NẠP ĐỘI CHƠI (CHỈ ADMIN) ====================
     function switchSetupTab(tabName) {
       const isQ = tabName === 'QUESTIONS';
       document.getElementById('setup-tab-questions').classList.toggle('hidden', !isQ);
@@ -2154,11 +2168,11 @@
     }
 
     function openMatchSetupModal() {
+      if (currentUserRole !== 'ADMIN') return;
       document.getElementById('edit-match-level').value = matchState.level || 'THPT';
       document.getElementById('edit-kw-word').value = matchState.keyword.word;
       document.getElementById('edit-kw-hint').value = matchState.keyword.hint;
 
-      // Render 6 câu hỏi hàng ngang
       const fieldsDiv = document.getElementById('edit-rows-fields');
       fieldsDiv.innerHTML = '';
       matchState.rows.forEach((r, idx) => {
@@ -2177,7 +2191,6 @@
         `;
       });
 
-      // Render 10 đội chơi
       const teamsDiv = document.getElementById('edit-teams-fields');
       teamsDiv.innerHTML = '';
       for (let i = 1; i <= 10; i++) {
@@ -2212,6 +2225,7 @@
     function closeMatchSetupModal() { document.getElementById('match-setup-modal').classList.add('hidden'); }
 
     function saveMatchSetup() {
+      if (currentUserRole !== 'ADMIN') return;
       const nextState = JSON.parse(JSON.stringify(matchState));
       const shouldReset = document.getElementById('setup-reset-scores-check').checked;
 
@@ -2254,74 +2268,29 @@
     // ==================== STUDIO TÙY CHỈNH MÀU SẮC & ẢNH NỀN MÀN CHIẾU LED ====================
     const LED_THEME_PRESETS = {
       DEFAULT: {
-        bgColor: '#070b14',
-        cardColor: '#0f172a',
-        cardAlpha: 38,
-        textColor: '#f8fafc',
-        accentColor: '#fbbf24',
-        cellColor: '#1e293b',
-        keyColor: '#e11d48',
-        bgImage: '',
-        overlayAlpha: 45,
-        rowQPos: 'TOP',
-        kwQPos: 'TOP_WITH_ROW_Q',
-        qFontSize: 'LARGE'
+        bgColor: '#070b14', cardColor: '#0f172a', cardAlpha: 38, textColor: '#f8fafc',
+        accentColor: '#fbbf24', cellColor: '#1e293b', keyColor: '#e11d48',
+        bgImage: '', overlayAlpha: 45, rowQPos: 'TOP', kwQPos: 'TOP_WITH_ROW_Q', qFontSize: 'LARGE'
       },
       ROYAL_BLUE: {
-        bgColor: '#0b2545',
-        cardColor: '#13315c',
-        cardAlpha: 38,
-        textColor: '#ffffff',
-        accentColor: '#fde047',
-        cellColor: '#1d4ed8',
-        keyColor: '#e11d48',
-        bgImage: '',
-        overlayAlpha: 25,
-        rowQPos: 'TOP',
-        kwQPos: 'TOP_WITH_ROW_Q',
-        qFontSize: 'LARGE'
+        bgColor: '#0b2545', cardColor: '#13315c', cardAlpha: 38, textColor: '#ffffff',
+        accentColor: '#fde047', cellColor: '#1d4ed8', keyColor: '#e11d48',
+        bgImage: '', overlayAlpha: 25, rowQPos: 'TOP', kwQPos: 'TOP_WITH_ROW_Q', qFontSize: 'LARGE'
       },
       LAOCAI_FESTIVAL: {
-        bgColor: '#450a0a',
-        cardColor: '#7f1d1d',
-        cardAlpha: 38,
-        textColor: '#fffbeb',
-        accentColor: '#fcd34d',
-        cellColor: '#b45309',
-        keyColor: '#be123c',
-        bgImage: '',
-        overlayAlpha: 30,
-        rowQPos: 'TOP',
-        kwQPos: 'TOP_WITH_ROW_Q',
-        qFontSize: 'LARGE'
+        bgColor: '#450a0a', cardColor: '#7f1d1d', cardAlpha: 38, textColor: '#fffbeb',
+        accentColor: '#fcd34d', cellColor: '#b45309', keyColor: '#be123c',
+        bgImage: '', overlayAlpha: 30, rowQPos: 'TOP', kwQPos: 'TOP_WITH_ROW_Q', qFontSize: 'LARGE'
       },
       DAYLIGHT_LIGHT: {
-        bgColor: '#dbeafe',
-        cardColor: '#ffffff',
-        cardAlpha: 94,
-        textColor: '#0f172a',
-        accentColor: '#d97706',
-        cellColor: '#2563eb',
-        keyColor: '#e11d48',
-        bgImage: '',
-        overlayAlpha: 0,
-        rowQPos: 'TOP',
-        kwQPos: 'TOP_WITH_ROW_Q',
-        qFontSize: 'LARGE'
+        bgColor: '#dbeafe', cardColor: '#ffffff', cardAlpha: 94, textColor: '#0f172a',
+        accentColor: '#d97706', cellColor: '#2563eb', keyColor: '#e11d48',
+        bgImage: '', overlayAlpha: 0, rowQPos: 'TOP', kwQPos: 'TOP_WITH_ROW_Q', qFontSize: 'LARGE'
       },
       EMERALD_FANSIPAN: {
-        bgColor: '#064e3b',
-        cardColor: '#065f46',
-        cardAlpha: 38,
-        textColor: '#ecfdf5',
-        accentColor: '#fde047',
-        cellColor: '#047857',
-        keyColor: '#e11d48',
-        bgImage: '',
-        overlayAlpha: 25,
-        rowQPos: 'TOP',
-        kwQPos: 'TOP_WITH_ROW_Q',
-        qFontSize: 'LARGE'
+        bgColor: '#064e3b', cardColor: '#065f46', cardAlpha: 38, textColor: '#ecfdf5',
+        accentColor: '#fde047', cellColor: '#047857', keyColor: '#e11d48',
+        bgImage: '', overlayAlpha: 25, rowQPos: 'TOP', kwQPos: 'TOP_WITH_ROW_Q', qFontSize: 'LARGE'
       }
     };
 
@@ -2365,7 +2334,6 @@
         root.style.setProperty('--led-bg-composite', `radial-gradient(circle at 20% 20%, rgba(255,255,255,0.10) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%)`);
       }
 
-      // Áp dụng vị trí Câu hỏi Hàng ngang & Câu hỏi Từ khóa Hàng dọc
       applyLedLayoutPositions(theme);
     }
 
@@ -2385,7 +2353,6 @@
 
       if (!blockQ || !blockGrid || !subKwClue || !subGridBody) return;
 
-      // 1. Vị trí khối Câu hỏi Hàng ngang (Với đội thi luôn giữ câu hỏi & ô trả lời ở trên, lưới ô chữ ở dưới cùng)
       if (currentUserRole && currentUserRole.startsWith('TEAM_')) {
         blockQ.style.order = '1';
         blockGrid.style.order = '2';
@@ -2397,10 +2364,8 @@
         blockGrid.style.order = '2';
       }
 
-      // Câu hỏi hàng dọc đã được cố định ở #top-keyword-bar trên cùng theo thiết kế mới
       if (subGridBody) subGridBody.style.order = '2';
 
-      // 3. Cỡ chữ câu hỏi trên màn LED
       if (activeQText && kwHintText) {
         activeQText.classList.remove('text-base', 'md:text-lg', 'text-lg', 'md:text-xl', 'text-xl', 'md:text-2xl');
         kwHintText.classList.remove('text-sm', 'text-base', 'md:text-lg', 'text-lg', 'md:text-xl');
@@ -2416,7 +2381,6 @@
         }
       }
 
-      // Cập nhật trạng thái nút chọn nhanh trên thanh bar
       const btnAllTop = document.getElementById('btn-layout-all-top');
       const btnSplitTop = document.getElementById('btn-layout-split-top');
       const btnClassic = document.getElementById('btn-layout-classic');
@@ -2451,11 +2415,6 @@
       try {
         localStorage.setItem('lc_led_theme_v1', JSON.stringify(currentLedTheme));
       } catch (e) {}
-    }
-
-    function toggleStage16x9Mode() {
-      const cur = currentLedTheme.stageRatio || 'OFF';
-      setStageAspectRatio(cur === '16:9' ? 'OFF' : '16:9');
     }
 
     function quickSetLedPositions(rowQPos, kwQPos) {
@@ -2571,7 +2530,6 @@
       try {
         localStorage.setItem('lc_led_theme_v1', JSON.stringify(currentLedTheme));
       } catch (e) {
-        // Trường hợp ảnh tải lên dung lượng quá lớn cho localStorage, lưu phần màu sắc
         const slimTheme = { ...currentLedTheme, bgImage: '' };
         localStorage.setItem('lc_led_theme_v1', JSON.stringify(slimTheme));
       }
@@ -2586,7 +2544,6 @@
       applyLedThemeToDOM(currentLedTheme);
     }
 
-    // Khởi tạo giao diện sáng rõ mặc định (Xanh Hoàng Gia) hoặc khôi phục cấu hình đã lưu của máy LED
     (function loadSavedLedTheme() {
       try {
         const saved = localStorage.getItem('lc_led_theme_v1');
