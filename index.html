@@ -452,7 +452,14 @@
     }
 
     function resetDefaultAdminPin() {
-      if (!confirm('Khôi phục mật khẩu BTC về mặc định (btc2026)?')) return;
+      const secretKey = prompt('Nhập từ khóa xác nhận của Ban Tổ Chức để khôi phục PIN mặc định:');
+      if (secretKey === null) return; // Người dùng bấm Hủy
+      if (secretKey.trim() !== 'dttlc1') {
+        alert('Sai từ khóa xác nhận! Bạn không có quyền khôi phục mật khẩu BTC.');
+        return;
+      }
+
+      if (!confirm('Xác nhận khôi phục mật khẩu BTC về mặc định (btc2026)?')) return;
       localStorage.setItem('lc_admin_custom_pin', 'btc2026');
       localStorage.setItem('lc_admin_pin_v1', 'btc2026');
       localStorage.setItem('lc_r3_admin_pin_v1', 'btc2026');
