@@ -298,7 +298,7 @@
       const w2 = document.getElementById('frame-part-2').contentWindow;
       const w3 = document.getElementById('frame-part-3').contentWindow;
 
-      try {
+     /* try {
         if (w1 && typeof w1.enterArenaAs === 'function') {
           if (!role.startsWith('JUDGE_')) w1.enterArenaAs(role);
         }
@@ -313,7 +313,40 @@
       } catch (err) {
         console.warn('Frame login sync note:', err);
       }
+*/
+      try {
+        if (w1 && typeof w1.enterArenaAs === 'function') {
+          if (!role.startsWith('JUDGE_')) w1.enterArenaAs(role);
+        }
+        if (w2 && typeof w2.enterArenaAs === 'function') {
+          const r2Role = role.startsWith('JUDGE_') ? 'JUDGE' : role;
+          w2.enterArenaAs(r2Role);
+        }
+        if (w3 && typeof w3.enterArenaAs === 'function') {
+          const r3Role = role.startsWith('TEAM_') ? 'TEAM_VIEW' : role;
+          w3.enterArenaAs(r3Role);
+        }
 
+        // Vá lỗi lệch index (0-based vs 1-based) ở Phần 1 và Phần 2 nếu bị cộng dư +1
+        if (role.startsWith('TEAM_')) {
+          const teamNum = parseInt(role.split('_')[1], 10); // VD: TEAM_2 -> 2
+          const correctIdx = teamNum - 1;                   // VD: index chuẩn = 1
+          [w1, w2].forEach((win) => {
+            if (!win) return;
+            ['currentTeamIndex', 'myTeamIndex', 'teamIndex', 'selectedTeamIndex', 'activeTeamIndex'].forEach((k) => {
+              if (typeof win[k] === 'number' && win[k] === teamNum) {
+                win[k] = correctIdx;
+              }
+            });
+            if (typeof win.renderArena === 'function') win.renderArena();
+            if (typeof win.updateUI === 'function') win.updateUI();
+            if (typeof win.renderTeamHeader === 'function') win.renderTeamHeader();
+          });
+        }
+      } catch (err) {
+        console.warn('Frame login sync note:', err);
+      }
+      
       const roleLabels = {
         ADMIN: 'BTC / MC (Cả 3 Phần)',
         TECH: 'Kỹ Thuật Viên (Cả 3 Phần)',
