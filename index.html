@@ -208,7 +208,7 @@
       });
     }
 */
-    function initFrames() {
+   function initFrames() {
       [1, 2, 3].forEach((p) => {
         const frame = document.getElementById('frame-part-' + p);
         if (!frame || !PART_PAYLOADS[p]) return;
@@ -219,7 +219,13 @@
         html = html.replace(/let\s+bgmEnabled\s*=\s*true\s*;/g, 'let bgmEnabled = false;');
         html = html.replace(/Nhạc Game: Bật/g, 'Nhạc Game: Tắt');
 
-        // 2. Ở Phần 2: Chuẩn hóa đáp án không phân biệt chữ hoa / chữ thường
+        // 2. Sắp xếp bảng xếp hạng đúng thứ tự số học 1 -> 10 (tránh TEAM_10 nhảy lên sau TEAM_1)
+        html = html.replace(
+          /([a-zA-Z0-9_]+)\.key\.localeCompare\(([a-zA-Z0-9_]+)\.key\)/g,
+          '(Number($1.key.replace("TEAM_", "")) - Number($2.key.replace("TEAM_", "")))'
+        );
+
+        // 3. Ở Phần 2: Chuẩn hóa đáp án không phân biệt chữ hoa / chữ thường
         if (p === 2) {
           html = html.replace(
             /function\s+normalizeSpell\s*\(([^)]*)\)\s*\{/,
