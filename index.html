@@ -250,21 +250,34 @@
       return localStorage.getItem('lc_admin_custom_pin') || 'btc2026';
     }
 
-    function syncAdminPinToAllFrames(newPin) {
+  function syncAdminPinToAllFrames(newPin) {
       [1, 2, 3].forEach((p) => {
         try {
           const w = document.getElementById('frame-part-' + p)?.contentWindow;
-          if (w && w.ROLE_PINS) {
+          if (!w) return;
+          if (!w.ROLE_PINS) {
+            w.eval('window.ROLE_PINS = ROLE_PINS;');
+          }
+          if (w.ROLE_PINS) {
             w.ROLE_PINS.ADMIN = newPin;
           }
         } catch (e) {}
       });
     }
 
-    function initFrames() {
+function initFrames() {
       [1, 2, 3].forEach((p) => {
         const frame = document.getElementById('frame-part-' + p);
-        frame.onload = () => syncAdminPinToAllFrames(getSavedAdminPin());
+        frame.onload = () => {
+          try {
+            const w = frame.contentWindow;
+            // Ép gắn ROLE_PINS lên window của iframe để vỏ ngoài ghi đè được
+            if (w && !w.ROLE_PINS) {
+              w.eval('window.ROLE_PINS = ROLE_PINS;');
+            }
+          } catch (e) {}
+          syncAdminPinToAllFrames(getSavedAdminPin());
+        };
         frame.srcdoc = decodeBase64Utf8(PART_PAYLOADS[p]);
       });
     }
