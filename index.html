@@ -200,14 +200,36 @@
     let activePart = 1;
     let portalDb = null;
     let currentUnifiedRole = null;
-
+/*
     function initFrames() {
       [1, 2, 3].forEach((p) => {
         const frame = document.getElementById('frame-part-' + p);
         frame.srcdoc = decodeBase64Utf8(PART_PAYLOADS[p]);
       });
     }
+*/
+    function initFrames() {
+      [1, 2, 3].forEach((p) => {
+        const frame = document.getElementById('frame-part-' + p);
+        if (!frame || !PART_PAYLOADS[p]) return;
 
+        let html = decodeBase64Utf8(PART_PAYLOADS[p]);
+
+        // 1. Tắt mặc định nhạc nền (BGM) ở cả 3 phần, vẫn giữ âm thanh 10 giây cuối
+        html = html.replace(/let\s+bgmEnabled\s*=\s*true\s*;/g, 'let bgmEnabled = false;');
+        html = html.replace(/Nhạc Game: Bật/g, 'Nhạc Game: Tắt');
+
+        // 2. Ở Phần 2: Chuẩn hóa đáp án không phân biệt chữ hoa / chữ thường
+        if (p === 2) {
+          html = html.replace(
+            /function\s+normalizeSpell\s*\(([^)]*)\)\s*\{/,
+            'function normalizeSpell($1) { $1 = String($1 || "").trim().toUpperCase();'
+          );
+        }
+
+        frame.srcdoc = html;
+      });
+    }
     function switchContestPart(partNum) {
       activePart = Number(partNum) || 1;
       [1, 2, 3].forEach((p) => {
