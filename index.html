@@ -478,5 +478,123 @@
       if (window.lucide) lucide.createIcons();
     });
   </script>
+<script>
+(function patchTechRoleAllParts() {
+  if (typeof PART_PAYLOADS === 'undefined') return;
+
+  const decodeB64 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+  const encodeB64 = (str) => {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  };
+
+  // --- PATCH PHẦN 1 ---
+  if (PART_PAYLOADS[1]) {
+    let p1 = decodeB64(PART_PAYLOADS[1]);
+    p1 = p1.replace(
+      "ADMIN: 'btc2026', PROJECTOR: 'led2026',",
+      "ADMIN: 'btc2026', TECH: 'ktv2026', PROJECTOR: 'led2026',"
+    );
+    p1 = p1.replace(
+      '<option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option>',
+      '<option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option><option value="TECH">Kỹ Thuật Viên (Điều khiển • Ẩn đề)</option>'
+    );
+    p1 = p1.replace(
+      "const roleLabel = role === 'ADMIN' ? 'MC / Ban Tổ Chức'",
+      "const roleLabel = role === 'ADMIN' ? 'MC / Ban Tổ Chức' : role === 'TECH' ? 'Kỹ Thuật Viên (Điều khiển)'"
+    );
+    p1 = p1.replace(
+      "document.getElementById('admin-control-panel').classList.toggle('hidden', role !== 'ADMIN');",
+      `const isCtrl1 = (role === 'ADMIN' || role === 'TECH');
+       document.getElementById('admin-control-panel').classList.toggle('hidden', !isCtrl1);
+       document.querySelectorAll('#admin-control-panel button[onclick="openQuestionBankModal()"], #admin-control-panel button[onclick="exportPart1JSON()"], #admin-control-panel input[onchange^="importPart1File"]').forEach(el => {
+         const target = el.tagName === 'INPUT' ? el.closest('label') : el;
+         if (target) target.classList.toggle('hidden', role !== 'ADMIN');
+       });`
+    );
+    p1 = p1.replace(
+      "const showLedControls = (role === 'ADMIN' || role === 'PROJECTOR');",
+      "const showLedControls = (role === 'ADMIN' || role === 'TECH' || role === 'PROJECTOR');"
+    );
+    p1 = p1.replaceAll("currentUserRole !== 'ADMIN'", "(currentUserRole !== 'ADMIN' && currentUserRole !== 'TECH')");
+    p1 = p1.replaceAll("currentUserRole === 'ADMIN'", "(currentUserRole === 'ADMIN' || currentUserRole === 'TECH')");
+    PART_PAYLOADS[1] = encodeB64(p1);
+  }
+
+  // --- PATCH PHẦN 2 ---
+  if (PART_PAYLOADS[2]) {
+    let p2 = decodeB64(PART_PAYLOADS[2]);
+    p2 = p2.replace(
+      "ADMIN: 'btc2026',",
+      "ADMIN: 'btc2026', TECH: 'ktv2026',"
+    );
+    p2 = p2.replace(
+      '<option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option>',
+      '<option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option><option value="TECH">Kỹ Thuật Viên (Điều khiển • Ẩn đáp án)</option>'
+    );
+    p2 = p2.replace(
+      "ADMIN: 'MC / Ban Tổ Chức',",
+      "ADMIN: 'MC / Ban Tổ Chức', TECH: 'Kỹ Thuật Viên (Điều khiển)',"
+    );
+    p2 = p2.replace(
+      "document.getElementById('admin-control-panel').classList.toggle('hidden', role !== 'ADMIN');",
+      `const isCtrl2 = (role === 'ADMIN' || role === 'TECH');
+       document.getElementById('admin-control-panel').classList.toggle('hidden', !isCtrl2);
+       document.querySelectorAll('#admin-control-panel button[onclick="exportQuestionsJSON()"], #admin-control-panel input[onchange^="importQuestionsJSON"], #admin-control-panel button[onclick="openMatchSetupModal()"]').forEach(el => {
+         const target = el.tagName === 'INPUT' ? el.closest('label') : el;
+         if (target) target.classList.toggle('hidden', role !== 'ADMIN');
+       });`
+    );
+    p2 = p2.replace("const showLedBtn = (role === 'ADMIN');", "const showLedBtn = (role === 'ADMIN' || role === 'TECH');");
+    // Giữ nguyên ẩn secret-answer-box và admin-answers-inspector đối với TECH (chỉ ADMIN và JUDGE được xem đáp án)
+    p2 = p2.replaceAll("if (currentUserRole !== 'ADMIN') return;", "if (currentUserRole !== 'ADMIN' && currentUserRole !== 'TECH') return;");
+    p2 = p2.replace(
+      "if (currentUserRole === 'ADMIN') {",
+      "if (currentUserRole === 'ADMIN' || currentUserRole === 'TECH') {"
+    );
+    p2 = p2.replaceAll(
+      "currentUserRole !== 'ADMIN' && currentUserRole !== 'JUDGE'",
+      "currentUserRole !== 'ADMIN' && currentUserRole !== 'TECH' && currentUserRole !== 'JUDGE'"
+    );
+    p2 = p2.replaceAll(
+      "currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN'",
+      "currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN' || currentUserRole === 'TECH'"
+    );
+    PART_PAYLOADS[2] = encodeB64(p2);
+  }
+
+  // --- PATCH PHẦN 3 ---
+  if (PART_PAYLOADS[3]) {
+    let p3 = decodeB64(PART_PAYLOADS[3]);
+    p3 = p3.replace(
+      "ADMIN: 'btc2026', PROJECTOR: 'led2026',",
+      "ADMIN: 'btc2026', TECH: 'ktv2026', PROJECTOR: 'led2026',"
+    );
+    p3 = p3.replace(
+      '<option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option>',
+      '<option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option><option value="TECH">Kỹ Thuật Viên (Điều khiển • Ẩn đề)</option>'
+    );
+    p3 = p3.replace(
+      "ADMIN: 'MC / Ban Tổ Chức',",
+      "ADMIN: 'MC / Ban Tổ Chức', TECH: 'Kỹ Thuật Viên (Điều khiển)',"
+    );
+    p3 = p3.replace(
+      "document.getElementById('admin-control-panel').classList.toggle('hidden', role !== 'ADMIN');",
+      `const isCtrl3 = (role === 'ADMIN' || role === 'TECH');
+       document.getElementById('admin-control-panel').classList.toggle('hidden', !isCtrl3);
+       document.querySelectorAll('#admin-control-panel button[onclick="openQuestionBankModal()"], #admin-control-panel button[onclick="exportPart3JSON()"], #admin-control-panel input[onchange^="importPart3File"]').forEach(el => {
+         const target = el.tagName === 'INPUT' ? el.closest('label') : el;
+         if (target) target.classList.toggle('hidden', role !== 'ADMIN');
+       });`
+    );
+    p3 = p3.replace("const showLedControls = (role === 'ADMIN');", "const showLedControls = (role === 'ADMIN' || role === 'TECH');");
+    p3 = p3.replaceAll("currentUserRole !== 'ADMIN'", "(currentUserRole !== 'ADMIN' && currentUserRole !== 'TECH')");
+    p3 = p3.replaceAll("currentUserRole === 'ADMIN'", "(currentUserRole === 'ADMIN' || currentUserRole === 'TECH')");
+    PART_PAYLOADS[3] = encodeB64(p3);
+  }
+})();
+</script>
 </body>
 </html>
